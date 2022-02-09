@@ -5,7 +5,7 @@
 
 For the Early Bird or some special backer got bootable usb drive from AMBER, please install or update the latest firmware for AMBER B1 Master Box.
 
-https://docs.google.com/document/d/1MU08JQNKIl4DXH71kOS0MwCSJQCvQ1__gY2SRo5ZNiA/edit?usp=sharing
+https://docs.google.com/document/d/1MU08JQNKIl4DXH71kOS0MwCSJQCvQ1__gY2SRo5ZNiA
 
 
 
@@ -16,6 +16,7 @@ Step 1,  Download the Ventoy, that is an open source tool to create bootable USB
  Make bootable USB drive:  https://www.ventoy.net/en/doc_start.html
 
 Step 2, Download AMBER_ROS2.ISO from the link below.
+
 https://drive.google.com/file/d/1-08f86JbY6Kv-1gVg-EzsEG9GFaFyXK1
 
 Step 3, Copy AMBER_ROS2.ISO to the USB Drive made by Step 1. 
