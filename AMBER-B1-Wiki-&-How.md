@@ -7,7 +7,8 @@ More details, go https://docs.google.com/document/d/1bkYNXCsekqo04uWKCP5x0GNJABC
 AMBER B1 Studio is a web-based, easy to use and userful tool for online configuring, dragging to program and testing. It's a good start to understand AMBER B1 Robotic Arm.
  ![AMBER Studio Homepage](https://github.com/AmberInside/Amber_AI_ROS2/blob/main/Docs/AMB_controller/homepage2.png)
 
-More details, Go 
+
+More details, Go https://github.com/AmberInside/Amber_AI_ROS2/wiki/Launch-AMBER-Studio,-web-based-controller-for-AMBER-B1
 
 ## How to install or update the firmware of AMBER B1 Robotics Arm by a bootable usb drive? 
 
