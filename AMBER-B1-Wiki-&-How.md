@@ -1,8 +1,12 @@
-# Hardware Quickstart
+# AMBER B1 Hardware Quickstart
 ![Hardware Quickstart](https://raw.githubusercontent.com/AmberInside/Amber_AI_ROS2/main/Docs/AMBER%20B1%20QucikStart.jpg)
 
 More details, go https://docs.google.com/document/d/1bkYNXCsekqo04uWKCP5x0GNJABC5Da5cUbWB5dX0Dkg
 
+# AMBER B1 Studio software quickstart
+AMBER B1 Studio is a web-based, easy to use and userful tool for online configuring, dragging to program and testing. It's a good start to understand AMBER B1 Robotic Arm.
+ 
+More details, Go 
 
 ## How to install or update the firmware of AMBER B1 Robotics Arm by a bootable usb drive? 
 
