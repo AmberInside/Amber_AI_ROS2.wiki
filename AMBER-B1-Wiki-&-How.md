@@ -1,7 +1,7 @@
 ## QuickStart 
 ![Quickstart](https://raw.githubusercontent.com/AmberInside/Amber_AI_ROS2/main/Docs/AMBER%20B1%20QucikStart.jpg)
 
-## 1. How to install or update the firmware of AMBER B1 Robotics Arm by a bootable usb drive? 
+## How to install or update the firmware of AMBER B1 Robotics Arm by a bootable usb drive? 
 
 For the Early Bird or some special backer got bootable usb drive from AMBER, please install or update the latest firmware for AMBER B1 Master Box.
 
@@ -9,7 +9,7 @@ https://docs.google.com/document/d/1MU08JQNKIl4DXH71kOS0MwCSJQCvQ1__gY2SRo5ZNiA
 
 
 
-## 2. How to make a bootable USB installer on your own.
+## How to make a bootable USB installer on your own.
 
 Step 1,  Download the Ventoy, that is an open source tool to create bootable USB drive for ISO files.
  Download Link:  https://www.ventoy.net/en/download.html
