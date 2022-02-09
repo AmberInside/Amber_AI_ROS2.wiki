@@ -3,19 +3,18 @@
 
 More details, go https://docs.google.com/document/d/1bkYNXCsekqo04uWKCP5x0GNJABC5Da5cUbWB5dX0Dkg
 
+# How to install or update the firmware of AMBER B1 Robotics Arm by a bootable usb drive? 
+
+For the Early Bird or some special backer got bootable usb drive from AMBER, please install or update the latest firmware for AMBER B1 Master Box.
+
+https://docs.google.com/document/d/1MU08JQNKIl4DXH71kOS0MwCSJQCvQ1__gY2SRo5ZNiA
+
 # AMBER B1 Studio software quickstart
 AMBER B1 Studio is a web-based, easy to use and userful tool for online configuring, dragging to program and testing. It's a good start to launch and  understand AMBER B1 Robotic Arm.
  ![AMBER Studio Homepage](https://github.com/AmberInside/Amber_AI_ROS2/blob/main/Docs/AMB_controller/homepage2.png)
 
 
 More details, Go https://github.com/AmberInside/Amber_AI_ROS2/wiki/Launch-AMBER-Studio,-web-based-controller-for-AMBER-B1
-
-## How to install or update the firmware of AMBER B1 Robotics Arm by a bootable usb drive? 
-
-For the Early Bird or some special backer got bootable usb drive from AMBER, please install or update the latest firmware for AMBER B1 Master Box.
-
-https://docs.google.com/document/d/1MU08JQNKIl4DXH71kOS0MwCSJQCvQ1__gY2SRo5ZNiA
-
 
 
 ## How to make a bootable USB installer on your own.
