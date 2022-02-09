@@ -3,7 +3,7 @@
 
 ### Step 1, Make sure B1 is POWERED ON with ZERO POSITION.
 
-        About Zero Position, see https://raw.githubusercontent.com/AmberInside/Amber_AI_ROS2/main/Docs/initial_position.png
+About Zero Position, see https://raw.githubusercontent.com/AmberInside/Amber_AI_ROS2/main/Docs/initial_position.png
 
 ### Step 2, Open a terminal and run /home/amber/ros2_ws/start.sh
 
