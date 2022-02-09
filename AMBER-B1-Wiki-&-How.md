@@ -16,9 +16,9 @@ https://docs.google.com/document/d/1MU08JQNKIl4DXH71kOS0MwCSJQCvQ1__gY2SRo5ZNiA
 
 Step 1,  Download the Ventoy, that is an open source tool to create bootable USB drive for ISO files.
 
- Download Link:  https://www.ventoy.net/en/download.html
+>  Download Link:  https://www.ventoy.net/en/download.html
 
- Make bootable USB drive:  https://www.ventoy.net/en/doc_start.html
+>  Make bootable USB drive:  https://www.ventoy.net/en/doc_start.html
 
 Step 2, Download AMBER_ROS2.ISO from the link below.
 
