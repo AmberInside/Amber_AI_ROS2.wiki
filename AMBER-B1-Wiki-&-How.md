@@ -1,5 +1,5 @@
 ## QuickStart 
-![Quickstart](https://raw.githubusercontent.com/AmberInside/Amber_AI_ROS2/main/AMBER%20B1%20QucikStart.jpg)
+![Quickstart](https://raw.githubusercontent.com/AmberInside/Amber_AI_ROS2/main/Docs/AMBER%20B1%20QucikStart.jpg)
 
 ## 1. How to install or update the firmware of AMBER B1 Robotics Arm by a bootable usb drive? 
 
