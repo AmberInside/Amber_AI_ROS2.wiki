@@ -1,3 +1,6 @@
+## QuickStart 
+![Quickstart](https://raw.githubusercontent.com/AmberInside/Amber_AI_ROS2/main/AMBER%20B1%20QucikStart.jpg)
+
 ## 1. How to install or update the firmware of AMBER B1 Robotics Arm by a bootable usb drive? 
 
 For the Early Bird or some special backer got bootable usb drive from AMBER, please install or update the latest firmware for AMBER B1 Master Box.
