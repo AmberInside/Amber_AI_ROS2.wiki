@@ -1,5 +1,6 @@
 Welcome to the Amber_AI_ROS2 wiki!
 
+AMBER B1 is an easy-to-use modular robotics arm for developing commercial robotic applications, prototyping designs, and benchmarking algorithms.
 
 ## [AMBER B1 Quickstart, help & WIKI, Let's GO........](https://github.com/AmberInside/Amber_AI_ROS2/wiki/AMBER-B1-Wiki-&-How)
 
