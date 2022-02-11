@@ -31,9 +31,7 @@ https://drive.google.com/file/d/1-08f86JbY6Kv-1gVg-EzsEG9GFaFyXK1
 
 Step 3, Copy AMBER_ROS2.ISO to the USB Drive made by Step 1. 
 
-Step 4,  Install this firmware in AMBER B1 Master by this bootable USB drive.  See this step by step instruction below.
+Step 4,  Install this firmware to AMBER B1 Master box by this bootable USB drive.  See this step by step instruction below.
 https://docs.google.com/document/d/1MU08JQNKIl4DXH71kOS0MwCSJQCvQ1__gY2SRo5ZNiA
 
 Thanks all for your strong backing.
-
-AMBER ROBOTICS
