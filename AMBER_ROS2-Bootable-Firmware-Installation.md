@@ -1,5 +1,9 @@
-For who get a bootable USB drive by mail from AMBER.
+### For who get a bootable USB drive by mail from AMBER.
 
 Please see the installation instruction by the following link: 
 
 [https://docs.google.com/document/d/1MU08JQNKIl4DXH71kOS0MwCSJQCvQ1__gY2SRo5ZNiA/edit?usp=sharing](https://docs.google.com/document/d/1MU08JQNKIl4DXH71kOS0MwCSJQCvQ1__gY2SRo5ZNiA/edit?usp=sharing)
+
+### **If you want to make a bootable firmware USB drive on your own, pls check the link beblow.
+
+https://github.com/AmberInside/Amber_AI_ROS2/wiki/AMBER-B1-Wiki-&-How#how-to-make-a-bootable-usb-installer-on-your-own
