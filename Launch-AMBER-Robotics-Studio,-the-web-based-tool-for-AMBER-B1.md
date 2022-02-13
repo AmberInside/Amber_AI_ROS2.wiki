@@ -7,11 +7,12 @@ AMBER B1 RObotic Studio is a cross-platform web-based tool that provides Control
 
 About Zero Position, see https://raw.githubusercontent.com/AmberInside/Amber_AI_ROS2/main/Docs/initial_position.png
 
-### Step 2, Power on the Master box,  **keep the e-stop in RELEASE mode**. open a terminal and run /home/amber/ros2_ws/start.sh
+### Step 2, Power on the Master box,  **keep the e-stop in RELEASE mode**. Open a terminal and run 
+`/home/amber/ros2_ws/start.sh`
 
-### Step 3, Run /home/amber/b1.sh
+`/home/amber/b1.sh`
 
-### Step 4, open firefox and visit http://127.0.0.1:85/
+### Step 3, open firefox and visit http://127.0.0.1:85/
 
 ![Main page](https://github.com/AmberInside/Amber_AI_ROS2/blob/main/Docs/AMB_controller/imgs/main-s.png)
 
