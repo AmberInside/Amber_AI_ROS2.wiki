@@ -26,3 +26,27 @@ About Zero Position, see https://raw.githubusercontent.com/AmberInside/Amber_AI_
 
 * ![](https://github.com/AmberInside/Amber_AI_ROS2/blob/main/Docs/AMB_controller/imgs/9.png) When you change this number, the B1 will change the speed to make turns. The number means how many second when you click + or - once in Joint Space.
 * ![](https://github.com/AmberInside/Amber_AI_ROS2/blob/main/Docs/AMB_controller/imgs/8.png) The B1 will go back to the zero position once you click the home button.
+
+![Dragging to program](https://github.com/AmberInside/Amber_AI_ROS2/blob/main/Docs/AMB_controller/imgs/dragging-s.png)
+Dragging(teaching & learning mode) will help to program by dragging B1 to follow the track you want.
+It's a web based Graphical User Interface  with kinematics algorithm at the backend providing user friendly environment for controlling the end-effector of robot arm locally or remotely.
+
+**Important: Keeping B1 on Zero position before dragging.
+
+* ![](https://github.com/AmberInside/Amber_AI_ROS2/blob/main/Docs/AMB_controller/imgs/1.png) Input a file name or open a file created before, click the Record button![](https://github.com/AmberInside/Amber_AI_ROS2/blob/main/Docs/AMB_controller/imgs/2.png) while you're ready to drag. Click ![](https://github.com/AmberInside/Amber_AI_ROS2/blob/main/Docs/AMB_controller/imgs/3.png) when it's done. 
+* ![](https://github.com/AmberInside/Amber_AI_ROS2/blob/main/Docs/AMB_controller/imgs/4.png)![](https://github.com/AmberInside/Amber_AI_ROS2/blob/main/Docs/AMB_controller/imgs/5.png)![] Open a file to replay.  The replay repeats until you Click ![](https://github.com/AmberInside/Amber_AI_ROS2/blob/main/Docs/AMB_controller/imgs/6.png).
+* ![](https://github.com/AmberInside/Amber_AI_ROS2/blob/main/Docs/AMB_controller/imgs/7.png) To adjust the sampling frequency to meet your requests. It's 200ms by default.
+--Currently we suggest it's less than 30 seconds for every dragging. 
+
+![Calibration](https://github.com/AmberInside/Amber_AI_ROS2/blob/main/Docs/AMB_controller/imgs/Calibration-s.png)
+When you are familiar with B1 and want to reset or change the zero position, just click the button "Calibrate" behind the axis number. The axis connected to the power cable is No.1 by default.
+
+![Gripper](https://github.com/AmberInside/Amber_AI_ROS2/blob/main/Docs/AMB_controller/imgs/Gripper-s.png)
+
+**Important: DO auto-calibrate first everytime before you use gripper just by clicking ![](https://github.com/AmberInside/Amber_AI_ROS2/blob/main/Docs/AMB_controller/imgs/3.png)
+
+![](https://github.com/AmberInside/Amber_AI_ROS2/blob/main/Docs/AMB_controller/imgs/4.png) To adjust the intensity of the gripper to hold the payload. It's 10 by default. 
+
+![Gripper](https://github.com/AmberInside/Amber_AI_ROS2/blob/main/Docs/AMB_controller/imgs/Information-s.png)
+AMBER offer to access the Master, control B1 locally or remotely. Connect the Master to a router (DHCP enabled) by a regular Ethernet cable to get IP.  When it's done, you can access AMBER Robotic Studio by web browser on any device. 
+If your WLAN or LAN's firewall is enabled, the Master need tcp port 80, 8080 and udp port 25001 by default.
