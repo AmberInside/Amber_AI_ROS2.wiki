@@ -49,5 +49,5 @@ When you are familiar with B1 and want to reset or change the zero position, jus
 ![](https://github.com/AmberInside/Amber_AI_ROS2/blob/main/Docs/AMB_controller/imgs/4.png) To adjust the intensity of the gripper to hold the payload. It's 10 by default. 
 
 ![Gripper](https://github.com/AmberInside/Amber_AI_ROS2/blob/main/Docs/AMB_controller/imgs/Information-s.png)
-AMBER offer to access the Master, control B1 locally or remotely. Connect the Master to a router (DHCP enabled) by a regular Ethernet cable to get IP.  When it's done, you can access AMBER Robotic Studio by web browser on any device. 
-If your WLAN or LAN's firewall is enabled, the Master need tcp port 80, 8080 and udp port 25001 by default.
+AMBER offers to access the Master, control B1 locally or remotely. Connect the Master to a router (DHCP enabled) by a regular Ethernet cable to get IP.  When it's done, you can access AMBER Robotic Studio by web browser on any device. 
+If WLAN or LAN's firewall is enabled, please add tcp port 80, 8080 and udp port 25001 to inbound rules.
