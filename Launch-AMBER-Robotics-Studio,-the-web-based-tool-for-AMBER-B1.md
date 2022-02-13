@@ -1,4 +1,4 @@
-AMBER B1 RObotic Studio is a cross-platform web-based tool that provides Controlling, Dragging to program, monitoring, and testing functions for AMBER Multi-Axis robots and gripper.
+AMBER B1 Robotic Studio is a cross-platform web-based tool that provides Controlling, Dragging to program, monitoring, and testing functions for AMBER Multi-Axis robots and gripper.
 
 # Getting Start 
 **Important: ** EVERY time to launch AMBER B1,  please follow the steps below exactly.
