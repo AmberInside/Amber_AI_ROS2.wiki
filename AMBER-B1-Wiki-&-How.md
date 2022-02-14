@@ -14,7 +14,7 @@ AMBER B1 Studio is a web-based, easy to use and userful tool for online configur
  ![AMBER Studio Homepage](https://github.com/AmberInside/Amber_AI_ROS2/blob/main/Docs/AMB_controller/homepage2.png)
 
 
-More details, Go https://github.com/AmberInside/Amber_AI_ROS2/wiki/Launch-AMBER-Studio,-web-based-controller-for-AMBER-B1
+More details, Go https://github.com/AmberInside/Amber_AI_ROS2/wiki/Launch-AMBER-Robotics-Studio,-the-web-based-tool-for-AMBER-B1
 
 
 ## How to make a bootable USB installer on your own.
