@@ -7,12 +7,14 @@ AMBER B1 Robotic Studio is a cross-platform web-based tool that provides Control
 
 About Zero Position, see https://raw.githubusercontent.com/AmberInside/Amber_AI_ROS2/main/Docs/initial_position.png
 
-### Step 2, Power on the Master box,  **keep the e-stop in RELEASE mode**. Open a terminal and run 
+### Step 2, **keep the e-stop in RELEASE mode**, power on the Master box. Open a terminal and run 
 `/home/amber/ros2_ws/start.sh`
 
 `/home/amber/b1.sh`
 
 ### Step 3, open firefox and visit http://127.0.0.1:85/
+
+If everthing goes well, the degree of the aixes will be updated on the MAIN page. 
 
 ![Main page](https://github.com/AmberInside/Amber_AI_ROS2/blob/main/Docs/AMB_controller/imgs/main-s.png)
 
