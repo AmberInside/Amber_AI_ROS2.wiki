@@ -179,7 +179,7 @@ Attention: Even if moving a specific joint, the other joints target position is 
 
 |**Return**|0|1|2|3|4|5|6|7|8|
 | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
-|**Data**|Command Number, 4|Length is 9|Joint ID| 0：failure 1：success|
+|**Data**|Command Number, 4| Length is 9 | Joint ID | 0：failure 1：success |
 |**Data type**|uint8\_t|
 
 ### **3. Multi-Joint move**
@@ -191,7 +191,7 @@ Attention: Even if moving a specific joint, the other joints target position is 
 
 |**The first 12 Bytes**|0|1|2|3|4|5|6|7|8|9|10|11|
 | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :- | :-: |
-|**Data**|Command Number, 5|Length, 12+36\*N|Joint ID list |N （uint32\_t）|
+|**Data**| Command Number, 5 | Length, 12+36\*N | Joint ID list | N （uint32\_t）|
 |**Data type**|uint16\_t|uint16\_t|uint32\_t|uint32\_t|
 
 > - Every 36 Bytes are |Joint 1~8 position| Time to target|
@@ -212,17 +212,17 @@ Attention: Even if moving a specific joint, the other joints target position is 
 
 |**Return Bytes**|0|1|2|3|4|5|6|7|8|
 | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
-|**Data**|Command Number, 5|Length, 9|Joint ID| 0：failure 1：success|
+|**Data**| Command Number, 5 | Length, 9 | Joint ID | 0：failure 1：success |
 |**Data type**|uint8\_t|
 
 ### **4. Cartesian control**
 
  **Request:：**
-> - Length 36 Bytes，Data isLittle End。
+> - Length: 36 Bytes，Little End。
 
 |**Request Bytes**|0|1|2|3|4|5|6|7|8～35|
 | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
-|**Data**|Command Number, 6|Length, 36|Joint ID||X-Y-Z |R-P-Y|Time to target||
+|**Data**| Command Number, 6 | Length, 36 | Joint ID || X-Y-Z | R-P-Y | Time to target ||
 |**Data type**|uint16\_t|uint16\_t|uint32\_t|uint32\_t|
 
  **Return：**
