@@ -31,6 +31,8 @@ Voltage: V;
 ## **一、 Initialize Robot**
  ### **1.Power ON/OFF**
 
+*When it's powered on, B1 is set to position control mode by default.
+
   **Request:：**
 > - Length 10 Bytes，Data isLittle End。
 > - 0~1 Bytes, the command Number（uint16\_t） is 1。
