@@ -66,7 +66,7 @@
    <td>Return bytes</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td>
   </tr>
   <tr>
-   <td>Data</td><td colspan="2">Command Number, 10</td><td colspan="2">Length, 9</td><td colspan="4">Joint ID</td><td colspan="2">0: Failure，1: Success</td> 
+   <td>Data</td><td colspan="2">Command Number, 10</td><td colspan="2">Length, 9</td><td colspan="4">Joint ID</td><td colspan="1">0: Failure，1: Success</td> 
  </tr>
   <tr>
    <td>Type</td><td colspan="9">uint8_t</td>
@@ -144,10 +144,10 @@ The command to check the listening mode status (Ready to work)
    <td>Request bytes</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td>
   </tr>
   <tr>
-   <td>Data</td><td colspan="2">Command Number, 7</td><td colspan="2">Length, 12</td><td colspan="4">Joint ID returned</td><td colspan="4">Joint ID to be calibrated<br>1~9</td>
+   <td>Data</td><td colspan="2">Command Number, 7</td><td colspan="2">Length, 12</td><td colspan="4">Joint ID</td><td colspan="4">Joint ID to be calibrated<br>1~9</td>
  </tr> 
   <tr>
-   <td>Type</td><td colspan="2">uint16_t</td><td colspan="2">uint16_t</td><td colspan="4">uint32_t</td>
+   <td>Type</td><td colspan="2">uint16_t</td><td colspan="2">uint16_t</td><td colspan="4">uint32_t</td><td colspan="4">uint32_t</td>
   </tr>
 </table>
 
@@ -177,27 +177,45 @@ The command to check the listening mode status (Ready to work)
 > - 2~3 Bytes, Command Length（uint16\_t） is 8。
 > - 4~7 Bytes, Joint ID(uint32\_t)，attached by the end of Return Data。
 
-|**Request Bytes**|0|1|2|3|4|5|6|7|
-| :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
-|**Data**|Command Number, 1|Length, 8|Joint ID list|
-|**Data type**|uint16\_t|uint16\_t|uint32\_t|
+<table>
+  <tr>
+   <td>Request bytes</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td>
+  </tr>
+  <tr>
+   <td>Data</td><td colspan="2">Command Number, 1</td><td colspan="2">Length, 8</td><td colspan="4">Joint ID</td> 
+ </tr>
+  <tr>
+   <td>Type</td><td colspan="2">uint16_t</td><td colspan="2">uint16_t</td><td colspan="4">uint32_t</td>
+  </tr>
+</table>
 
 **Return：**
 > - Length is 120 Bytes。
-> - The first 8 Bytes：ID is the specific Joint ID list that's requested（Range 0~7，7 means Gripper）。
+> - The first 8 Bytes：Joint ID are requested（Range 1~7）。
 
+<table>
+  <tr>
+   <td>First 8 bytes</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td>
+  </tr>
+  <tr>
+   <td>Data</td><td colspan="2">Command Number, 1</td><td colspan="2">Length, 120</td><td colspan="4">Joint ID</td>
+ </tr>
+  <tr>
+   <td>Type</td><td colspan="8">uint8_t</td>
+  </tr>
+</table>
 
-|**The first 8 Bytes**|0|1|2|3|4|5|6|7|
-| :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
-|**Data**|Command Number, 1|Length,120|Joint ID list|
-|**Data type**|uint8\_t|
-
-> - The last 112 Bytes are |Joint ID 1\~8 position|Joint ID 1\~8 speed| X-Y-Z |Roll-Pitch-Yaw|XYZ speed|R-P-Y angular speed|Arm Angle|
+> - The last 112 Bytes are |Joint ID 1\~8 position|Joint ID 1\~7 speed| X-Y-Z |Roll-Pitch-Yaw|XYZ speed|R-P-Y angular speed|Arm Angle|
 > - All data type is float。
 
-|**Last 112 Bytes**|Joint 1\~8 position|1\~8 speed|X-Y-Z|Roll-Pitch-Yaw|XYZ speed|R-P-Y speed|Arm Angle|
-| :- | :- | :- | :- | :- | :- | :- | :-: |
-|**Data type**|float|float|float|float|float|float|float|
+<table>
+  <tr>
+   <td>Last 112 bytes</td><td>Joint 1~7 position</td><td>Joint 1~7 speed</td><td>X-Y-Z position</td><td>R-P-Y</td><td>X-Y-Z speed</td><td>Anglular speed</td><td>Arm Angle</td>
+  </tr>
+  <tr>
+   <td>Type</td><td colspan="7">float</td>
+  </tr>
+</table>
 
  ### **2. Single Joint move once**
 
@@ -207,10 +225,17 @@ Attention: Even if moving a specific joint, the other joints target position is 
 > - The first 8 Bytes: Command Number、Length 、Joint ID。
 > - Last 36 Bytes： |Joint ID 1~8 target postion|time to target(second)|
 
-|**Request Bytes**|0|1|2|3|4|5|6|7|8～43|
-| :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
-|**Data**|Command Number, 4|Length, 44|Joint ID list||Joint ID 1~8 target position|time||
-|**Data type**|uint16\_t|uint16\_t|uint32\_t|uint32\_t|
+<table>
+  <tr>
+   <td>Request bytes</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8~43</td>
+  </tr>
+  <tr>
+   <td>Data</td><td colspan="2">Command Number, 4</td><td colspan="2">Length, 44</td><td colspan="4">Joint ID</td><td>Joint target position | Time to target</td>
+ </tr>
+  <tr>
+   <td>Type</td><td colspan="2">uint16_t</td><td colspan="2">uint16_t</td><td colspan="4">uint32_t</td><td colspan="4">uint32_t</td>
+  </tr>
+</table>
 
 
  **Return：**
@@ -218,11 +243,17 @@ Attention: Even if moving a specific joint, the other joints target position is 
 > - Length: 9 Bytes。
 > - The 9th Byte return 0：failure, 1：success。
 
-
-|**Return**|0|1|2|3|4|5|6|7|8|
-| :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
-|**Data**|Command Number, 4| Length is 9 | Joint ID | 0：failure 1：success |
-|**Data type**|uint8\_t|
+<table>
+  <tr>
+   <td>Return bytes</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td>
+  </tr>
+  <tr>
+   <td>Data</td><td colspan="2">Command Number, 4</td><td colspan="2">Length, 9</td><td colspan="4">Joint ID</td><td colspan="1">0: Failure，1: Success</td> 
+ </tr>
+  <tr>
+   <td>Type</td><td colspan="9">uint8_t</td>
+  </tr>
+</table>
 
 ### **3. Multi-Joint move**
 
@@ -231,51 +262,84 @@ Attention: Even if moving a specific joint, the other joints target position is 
 > - Length, 12+36\*N Bytes（Less than 500K）。
 > - The first 12 Bytes means,
 
-|**The first 12 Bytes**|0|1|2|3|4|5|6|7|8|9|10|11|
-| :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :- | :-: |
-|**Data**| Command Number, 5 | Length, 12+36\*N | Joint ID list | N （uint32\_t）|
-|**Data type**|uint16\_t|uint16\_t|uint32\_t|uint32\_t|
+<table>
+  <tr>
+   <td>First 12 bytes</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td>
+  </tr>
+  <tr>
+   <td>Data</td><td colspan="2">Command Number, 5</td><td colspan="2">Length, 12+36\*N</td><td colspan="4">Joint ID</td><td colspan="4">N Data List</td>
+ </tr> 
+  <tr>
+   <td>Type</td><td colspan="2">uint16_t</td><td colspan="2">uint16_t</td><td colspan="4">uint32_t</td><td colspan="4">uint32_t</td>
+  </tr>
+</table>
 
-> - Every 36 Bytes are |Joint 1~8 position| Time to target|
+> - Every 36 Bytes of N are |Joint 1~8 position| Time to target|
 > - Time is the duration from the beginning。
 > - If the data cann't be sent in once command, the time has to be recalculated from 0 in next request。
 
-|**Last 36 Bytes**|12～35|
-| :-: | :-: |
-|**Data**||Joint ID 1~8 target postion|Time to target||
-|**Data type**|uint32\_t|
-
+<table>
+  <tr>
+   <td>Every 36 bytes of N</td><td> 12~35 </td> 
+  </tr>
+  <tr>
+   <td>Data</td><td>Joint ID 1~7 position | Time to target</td>
+ </tr> 
+  <tr>
+   <td>Type</td><td>uint32_t</td>
+  </tr>
+</table>
 
  **Return：**
 
 > - Length is 9 Bytes。
 > - The 9th Byte return 0：failure, 1：success。
 
-
-|**Return Bytes**|0|1|2|3|4|5|6|7|8|
-| :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
-|**Data**| Command Number, 5 | Length, 9 | Joint ID | 0：failure 1：success |
-|**Data type**|uint8\_t|
+<table>
+  <tr>
+   <td>Return bytes</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td>
+  </tr>
+  <tr>
+   <td>Data</td><td colspan="2">Command Number, 5</td><td colspan="2">Length, 9</td><td colspan="4">Joint ID</td><td>0: Failure，1: Success</td> 
+ </tr>
+  <tr>
+   <td>Type</td><td colspan="9">uint8_t</td>
+  </tr>
+</table>
 
 ### **4. Cartesian control**
 
  **Request:：**
 > - Length: 36 Bytes，Little End。
 
-|**Request Bytes**|0|1|2|3|4|5|6|7|8～35|
-| :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
-|**Data**| Command Number, 6 | Length, 36 | Joint ID || X-Y-Z | R-P-Y | Time to target ||
-|**Data type**|uint16\_t|uint16\_t|uint32\_t|uint32\_t|
+<table>
+  <tr>
+   <td>Return bytes</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8~35</td>
+  </tr>
+  <tr>
+   <td>Data</td><td colspan="2">Command Number, 6</td><td colspan="2">Length, 36</td><td colspan="4">Joint ID</td><td>|X-Y-Z|R-P-Y|Time to target|</td> 
+ </tr>
+  <tr>
+   <td>Type</td><td colspan="2">uint16_t</td><td colspan="2">uint16_t</td><td colspan="4">uint32_t</td><td>uint32_t</td>
+  </tr>
+</table>
 
  **Return：**
 
 > > - Length is 9 bytes。
 > > - The 9th Byte returns 0：failure, 1：success, 2：ik error。
 
-|**Return Bytes**|0|1|2|3|4|5|6|7|8|
-| :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
-|**Data**|Command Number, 6|Length, 9|Joint ID|Excution result |
-|**Data type**|uint8\_t|
+<table>
+  <tr>
+   <td>Return bytes</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td>
+  </tr>
+  <tr>
+   <td>Data</td><td colspan="2">Command Number, 6</td><td colspan="2">Length, 9</td><td colspan="4">Joint ID</td><td>0: Failure，1: Success, 2: ik error</td> 
+ </tr>
+  <tr>
+   <td>Type</td><td colspan="9">uint8_t</td>
+  </tr>
+</table>
 
 ## **三、Dragging to Teach**
 ### **1. Enable/Dragging to Teach**
