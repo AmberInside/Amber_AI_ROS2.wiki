@@ -351,22 +351,34 @@ Attention: Even if moving a specific joint, the other joints target position is 
 > - 2~3 Bytesis means Command Length（uint16\_t）, 8。
 > - 4~7 Bytes means Joint ID list (uint32\_t)，attached by the end of Return Data。
 
-
-|**Request Bytes**|0|1|2|3|4|5|6|7|
-| :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
-|**Data**|Command Number, 2|Length, 8|Joint ID list|
-|**Data type**|uint16\_t|uint16\_t|uint32\_t|
-
+<table>
+  <tr>
+   <td>Request bytes</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td>
+  </tr>
+  <tr>
+   <td>Data</td><td colspan="2">Command Number, 2</td><td colspan="2">Length, 8</td><td colspan="4">Joint ID</td> 
+ </tr>
+  <tr>
+   <td>Type</td><td colspan="2">uint16_t</td><td colspan="2">uint16_t</td><td colspan="4">uint32_t</td>
+  </tr>
+</table>
 
  **Return：**
 > - Length is 9 Bytes。
-> - The 9 Bytes return 0：failure, 1：success, 2：It's Teaching 。
+> - The 9th byte return 0：failure, 1：success, 2：It's Teaching 。
 
+<table>
+  <tr>
+   <td>Return bytes</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td>
+  </tr>
+  <tr>
+   <td>Data</td><td colspan="2">Command Number, 2</td><td colspan="2">Length, 9</td><td colspan="4">Joint ID returned</td><td>result<br>0/1/2</td> 
+ </tr>
+  <tr>
+   <td>Type</td><td colspan="9">uint8_t</td>
+  </tr>
+</table>
 
-|**Return Bytes**|0|1|2|3|4|5|6|7|8|
-| :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
-|**Data**|Command Number, 2|Length, 9|Joint ID list | excution result|
-|**Data type**|uint8\_t|
 
 ### **2. Disable Dragging to teach**
 
@@ -377,22 +389,34 @@ Attention: Even if moving a specific joint, the other joints target position is 
 > - 2~3 Bytes means Command Length（uint16\_t），8。
 > - 4~7 Bytes means Joint ID list (uint32\_t)，attached by the end of Return Data。
 
-
-|**Request Bytes**|0|1|2|3|4|5|6|7|
-| :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
-|**Data**|Command Number, 3|Length, 8|Joint ID list|
-|**Data type**|uint16\_t|uint16\_t|uint32\_t|
+<table>
+  <tr>
+   <td>Request bytes</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td>
+  </tr>
+  <tr>
+   <td>Data</td><td colspan="2">Command Number, 3</td><td colspan="2">Length, 8</td><td colspan="4">Joint ID</td> 
+ </tr>
+  <tr>
+   <td>Type</td><td colspan="2">uint16_t</td><td colspan="2">uint16_t</td><td colspan="4">uint32_t</td>
+  </tr>
+</table>
 
 
 **Return：**
 > - Length is 9 Bytes。
-> - The 9 Bytes return 0：failure, 1：success, 2：It's Teaching.
+> - The 9 Bytes return 0：failure, 1：success.
 
-
-|**Return Bytes**|0|1|2|3|4|5|6|7|8|
-| :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
-|**Data**|Command Number, 3|Length, 9|Joint ID| Excution Result|
-|**Data type**|uint8\_t|
+<table>
+  <tr>
+   <td>Return bytes</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td>
+  </tr>
+  <tr>
+   <td>Data</td><td colspan="2">Command Number, 2</td><td colspan="2">Length, 9</td><td colspan="4">Joint ID returned</td><td>Result<br>0/1</td> 
+ </tr>
+  <tr>
+   <td>Type</td><td colspan="9">uint8_t</td>
+  </tr>
+</table>
 
 ### **3. Replaying**
 
@@ -408,22 +432,33 @@ Attention: Even if moving a specific joint, the other joints target position is 
 > - 2~3 Bytes: Command Length（uint16\_t）, 8。
 > - 4~7 Bytes means Joint ID list (uint32\_t)，attached by the end of Return Data。
 
-
-|**Request Bytes**|0|1|2|3|4|5|6|7|
-| :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
-|**Data**|Command Number, 8|Length, 8|Joint ID List|
-|**Data type**|uint16\_t|uint16\_t|uint32\_t|
-
+<table>
+  <tr>
+   <td>Request bytes</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td>
+  </tr>
+  <tr>
+   <td>Data</td><td colspan="2">Command Number, 8</td><td colspan="2">Length, 8</td><td colspan="4">Joint ID</td> 
+ </tr>
+  <tr>
+   <td>Type</td><td colspan="2">uint16_t</td><td colspan="2">uint16_t</td><td colspan="4">uint32_t</td>
+  </tr>
+</table>
 
  **Return：**
 > - Length: 9 Bytes
 > - The 9 Bytes return 0：failure, 1：success.
 
-
-|**Return Bytes**|0|1|2|3|4|5|6|7|8|
-| :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
-|**Data**|Command Number,  8|Length, 9|Joint ID| Excution Result|
-|**Data type**|uint8\_t|
+<table>
+  <tr>
+   <td>Return bytes</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td>
+  </tr>
+  <tr>
+   <td>Data</td><td colspan="2">Command Number, 2</td><td colspan="2">Length, 9</td><td colspan="4">Joint ID returned</td><td>Result<br>0/1</td> 
+ </tr>
+  <tr>
+   <td>Type</td><td colspan="9">uint8_t</td>
+  </tr>
+</table>
 
 ## **四、I\/O Tools**
 ### **1. Gripper Control**
@@ -436,11 +471,17 @@ Attention: Even if moving a specific joint, the other joints target position is 
 > - 8~9 Bytes（uint16\_t）,0 means to Release，1 means to Hold.
 > - 10\~11 Bytes（uint16\_t）, the Intensity of holding(range: 1\~300)；default 10.
 
-
-|**Request Bytes**|0|1|2|3|4|5|6|7|8|9|10|11|
-| :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :- |
-|**Data**|Command Number, 9|Length, 12|Joint ID|0: Release，1: Holding| Intensity |
-|**Data type**|uint16\_t|uint16\_t|uint32\_t|uint16\_t|uint16\_t|
+<table>
+  <tr>
+   <td>First 12 bytes</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td>
+  </tr>
+  <tr>
+   <td>Data</td><td colspan="2">Command Number, 9</td><td colspan="2">Length, 12</td><td colspan="4">Joint ID</td><td colspan="2">Action<br>0: Release|1: Hold></td><td colspan="2">Intensity</td>
+ </tr> 
+  <tr>
+   <td>Type</td><td colspan="2">uint16_t</td><td colspan="2">uint16_t</td><td colspan="4">uint32_t</td><td colspan="2">uint16_t</td><td colspan="2">uint16_t</td>
+  </tr>
+</table>
 
 
  **Return：**
@@ -448,9 +489,14 @@ Attention: Even if moving a specific joint, the other joints target position is 
 > - The 9th Bytes means the excution result
 > - 0：failure, 1：success
 
-
-|**Return Bytes**|0|1|2|3|4|5|6|7|8|
-| :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
-|**Data**|Command Number, 9|Length,  9|Joint ID| Excution Result|
-|**Data type**|uint8\_t|
-
+<table>
+  <tr>
+   <td>Return bytes</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td>
+  </tr>
+  <tr>
+   <td>Data</td><td colspan="2">Command Number, 9</td><td colspan="2">Length, 9</td><td colspan="4">Joint ID</td><td>Result: 0/1</td> 
+ </tr>
+  <tr>
+   <td>Type</td><td colspan="9">uint8_t</td>
+  </tr>
+</table>
