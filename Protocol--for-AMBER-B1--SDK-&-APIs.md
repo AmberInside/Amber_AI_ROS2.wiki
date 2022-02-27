@@ -1,9 +1,9 @@
-- [Units:](#units--definition)
+- [Units & Definitions:](#units--Definitions)
 - [**一、 Initialize Robot**](#一-initialize-robot)
   - [**1.Power ON/OFF**](#1power-onoff)
   - [**2. Listening mode**](#2-listening-mode)
   - [**3. Joint Calibration**](#3-joint-calibration)
-- [**二、Joint control**](#二joint-control)
+- [**二、Joint controlling**](#二joint-controlling)
   - [**1.Get Joint status**](#1get-joint-status)
   - [**2. Single Joint move once**](#2-single-joint-move-once)
   - [**3. Multi-Joint move**](#3-multi-joint-move)
@@ -16,7 +16,7 @@
 - [**四、I\/O Tools**](#四io-tools)
   - [**1. Gripper Control**](#1-gripper-control)
 
-## Units & definition:
+## Units & Definitions:
 > **Speed**: Arc/Second;
 
 > **Position**: Arc;
@@ -167,7 +167,7 @@ The command to check the listening mode status (Ready to work)
   </tr>
 </table>
 
-## **二、Joint control**
+## **二、Joint controlling**
  ### **1.Get Joint status**
 
  **Request:：**
@@ -205,7 +205,7 @@ The command to check the listening mode status (Ready to work)
   </tr>
 </table>
 
-> - The last 112 Bytes are |Joint ID 1\~8 position|Joint ID 1\~7 speed| X-Y-Z |Roll-Pitch-Yaw|XYZ speed|R-P-Y angular speed|Arm Angle|
+> - The last 112 Bytes are |Joint ID 1\~7 position|Joint ID 1\~7 speed| X-Y-Z |Roll-Pitch-Yaw|XYZ speed|R-P-Y angular speed|Arm Angle|
 > - All data type is float。
 
 <table>
