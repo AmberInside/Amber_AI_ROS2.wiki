@@ -73,11 +73,6 @@
   </tr>
 </table>
 
-|**Return Bytes**|0|1|2|3|4|5|6|7|8|
-| :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
-|**Data**|Command Number, 10|Length, 9| Joint ID returned |0：failure 1：success|
-|**Data type**|uint8\_t|
-
 > - Joint ID, rang 0~9. 0-7 means robotic arm joint, 8 means Gripper V1, 9 means Gripper V2.
 
  ### **2. Listening mode**
@@ -102,11 +97,6 @@ The command to check the listening mode status (Ready to work)
   </tr>
 </table>
 
-|**Request Bytes**|0|1|2|3|4|5|6|7|
-| :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
-|**Data**|Command Number, 11|Length, 8| Joint ID |
-|**Data type**|uint16\_t|uint16\_t|uint32\_t|
-
  **Return：**
 > - Length: 15 Bytes
 > - The first 8 Bytes as following (Joint ID returned is requested above)
@@ -123,12 +113,6 @@ The command to check the listening mode status (Ready to work)
   </tr>
 </table>
 
-
-|**The first 8 Bytes**|0|1|2|3|4|5|6|7|
-| :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
-|**Data**|Command Number, 11|Length, 15|Joint ID returned|
-|**Data type**|uint16\_t|uint16\_t|uint32\_t|
-
 > - The last 7 Bytes：|1~7 means Joint status| ，if anyone is 0, that means the robot is not ready yet.
 > - Joint ID returned is 1~9，type is uint8.
 > - **Joint ID of 8, represent I\/O Tools, Gripper V1, 9 means Gripper V2
@@ -144,12 +128,6 @@ The command to check the listening mode status (Ready to work)
    <td>Type</td><td colspan="7">uint8_t</td>
   </tr>
 </table>
-
-|**Last 7 Bytes**|8|9|10|11|12|13|14|
-| :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
-|**Data**|Joint 1~7 status|
-|**Data type**|uint8\_t|
-
 
  ### **3. Joint Calibration**
 
@@ -173,12 +151,6 @@ The command to check the listening mode status (Ready to work)
   </tr>
 </table>
 
-|**Request Bytes**|0|1|2|3|4|5|6|7|8|9|10|11|
-| :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :- | :-: |
-|**Data**|Command Number, 7|Length, 12|Joint ID returned|Joint ID（1~9）|
-|**Data type**|uint16\_t|uint16\_t|uint32\_t|uint32\_t|
-
-
  **Return：**
 > - Length: 9 Bytes。
 > - the 9th Byte: the result of calibration. 0 means failed, 1 means success。
@@ -194,11 +166,6 @@ The command to check the listening mode status (Ready to work)
    <td>Type</td><td colspan="9">uint8_t</td>
   </tr>
 </table>
-
-|**返回Bytes**|0|1|2|3|4|5|6|7|8|
-| :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
-|**Data**|Command Number,7|Length, 9| Joint ID |0：success 1：failed|
-|**Data type**|uint8\_t|
 
 ## **二、Joint control**
  ### **1.Get Joint status**
