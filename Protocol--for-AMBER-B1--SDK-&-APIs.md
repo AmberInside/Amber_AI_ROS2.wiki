@@ -465,7 +465,7 @@ Attention: Even if moving a specific joint, the other joints target position is 
 
  **Request:：**
 > - Length: 12 Bytes，Little End
-> - 0~1 Bytes, Command Number（uint16\_t）, 1
+> - 0~1 Bytes, Command Number（uint16\_t）, 9
 > - 2~3 Bytes: Command Length（uint16\_t）， 8
 > - 4~7 Bytes: Joint ID (uint32\_t) attached by the end of Return Data.
 > - 8~9 Bytes（uint16\_t）,0 means to Release，1 means to Hold.
