@@ -27,7 +27,7 @@
 
 > **Voltage**: V;
 
-> **Joint ID**: rang 0~9. 0-7 means robotic arm joint, 8 means Gripper V1, 9 means Gripper V2.
+> **Joint ID**: rang 1~9. 1-7 means robotic arm joint, 8 means Gripper V1, 9 means Gripper V2.
 
 
 ## **一、 Initialize Robot**
