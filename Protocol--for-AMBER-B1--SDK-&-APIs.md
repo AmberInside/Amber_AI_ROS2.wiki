@@ -17,17 +17,17 @@
   - [**1. Gripper Control**](#1-gripper-control)
 
 ## Units & definition:
-Speed: Arc/Second;
+> **Speed**: Arc/Second;
 
-Position: Arc;
+> **Position**: Arc;
 
-Time: Second;
+> **Time**: Second;
 
-Current: A;
+> **Current**: A;
 
-Voltage: V;
+> **Voltage**: V;
 
-Joint ID: rang 0~9. 0-7 means robotic arm joint, 8 means Gripper V1, 9 means Gripper V2.
+> **Joint ID**: rang 0~9. 0-7 means robotic arm joint, 8 means Gripper V1, 9 means Gripper V2.
 
 
 ## **一、 Initialize Robot**
