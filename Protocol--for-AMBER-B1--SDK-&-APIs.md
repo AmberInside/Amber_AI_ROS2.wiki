@@ -385,7 +385,7 @@ Attention: Even if moving a specific joint, the other joints target position is 
  **Request:：**
 
 > - Length 8 Bytes，Data isLittle End。
-> - 0~1 Bytes means Command Number（uint16\_t）, 1。
+> - 0~1 Bytes means Command Number（uint16\_t）, 3。
 > - 2~3 Bytes means Command Length（uint16\_t），8。
 > - 4~7 Bytes means Joint ID list (uint32\_t)，attached by the end of Return Data。
 
@@ -411,7 +411,7 @@ Attention: Even if moving a specific joint, the other joints target position is 
    <td>Return bytes</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td>
   </tr>
   <tr>
-   <td>Data</td><td colspan="2">Command Number, 2</td><td colspan="2">Length, 9</td><td colspan="4">Joint ID returned</td><td>Result<br>0/1</td> 
+   <td>Data</td><td colspan="2">Command Number, 3</td><td colspan="2">Length, 9</td><td colspan="4">Joint ID returned</td><td>Result<br>0/1</td> 
  </tr>
   <tr>
    <td>Type</td><td colspan="9">uint8_t</td>
@@ -428,7 +428,7 @@ Attention: Even if moving a specific joint, the other joints target position is 
 **Request:：**
 
 > - Length: 8 Bytes，Little End。
-> - 0~1 Bytes: Command Number（uint16\_t）, 1。
+> - 0~1 Bytes: Command Number（uint16\_t）, 8。
 > - 2~3 Bytes: Command Length（uint16\_t）, 8。
 > - 4~7 Bytes means Joint ID list (uint32\_t)，attached by the end of Return Data。
 
@@ -453,7 +453,7 @@ Attention: Even if moving a specific joint, the other joints target position is 
    <td>Return bytes</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td>
   </tr>
   <tr>
-   <td>Data</td><td colspan="2">Command Number, 2</td><td colspan="2">Length, 9</td><td colspan="4">Joint ID returned</td><td>Result<br>0/1</td> 
+   <td>Data</td><td colspan="2">Command Number, 8</td><td colspan="2">Length, 9</td><td colspan="4">Joint ID returned</td><td>Result<br>0/1</td> 
  </tr>
   <tr>
    <td>Type</td><td colspan="9">uint8_t</td>
@@ -464,12 +464,13 @@ Attention: Even if moving a specific joint, the other joints target position is 
 ### **1. Gripper Control**
 
  **Request:：**
-> - Length: 12 Bytes，Little End
+> - Length: 13 Bytes，Little End
 > - 0~1 Bytes, Command Number（uint16\_t）, 9
 > - 2~3 Bytes: Command Length（uint16\_t）， 8
 > - 4~7 Bytes: Joint ID (uint32\_t) attached by the end of Return Data.
 > - 8~9 Bytes（uint16\_t）,0 means to Release，1 means to Hold.
 > - 10\~11 Bytes（uint16\_t）, the Intensity of holding(range: 1\~300)；default 10.
+> - The 12th byte represents Gripper ID, value=0 means 0x18 (Gripper V1) ; Value=1 means 0x19(Gripper V2)
 
 <table>
   <tr>
