@@ -106,7 +106,7 @@ The command to check the listening mode status (Ready to work)
    <td>First 8 Btyes</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td>
   </tr>
   <tr>
-   <td>Data</td><td colspan="2">Command Number, 11</td><td colspan="2">Length, 5</td><td colspan="4">Joint ID return</td> 
+   <td>Data</td><td colspan="2">Command Number, 11</td><td colspan="2">Length, 15</td><td colspan="4">Joint ID return</td> 
  </tr>
   <tr>
    <td>Type</td><td colspan="2">uint16_t</td><td colspan="2">uint16_t</td><td colspan="4">uint32_t</td>
