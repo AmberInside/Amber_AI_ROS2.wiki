@@ -8,7 +8,7 @@ AMBER B1 Robotic Studio is a cross-platform web-based tool that provides Control
 About Zero Position, see https://raw.githubusercontent.com/AmberInside/Amber_AI_ROS2/main/Docs/initial_position.png
 
 ### Step 2, **keep the e-stop in RELEASE mode**, power on the Master box. Open a terminal and run 
-`/home/amber/ros2_ws/start.sh`
+`/home/amber/ros2_ws/start.sh`, if there is no this file, try /home/amber/ros2_ws/ros_start.sh
 
 `/home/amber/b1.sh`
 
