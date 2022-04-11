@@ -215,7 +215,7 @@ The command to check the listening mode status (Ready to work)
 
 <table>
   <tr>
-   <td>Last 112 bytes</td><td>Joint 1~7 position</td><td>Joint 1~7 speed</td><td>X-Y-Z position</td><td>R-P-Y</td><td>X-Y-Z speed</td><td>Anglular speed</td><td>Arm Angle</td>
+   <td>Last 112 bytes</td><td>Joint 1~7 & Gripper position</td><td>Joint 1~7 & gripper speed</td><td>X-Y-Z position</td><td>R-P-Y</td><td>X-Y-Z speed</td><td>R-P-Y Anglular speed</td><td>Arm Angle</td>
   </tr>
   <tr>
    <td>Type</td><td colspan="7">float</td>
