@@ -274,7 +274,7 @@ Attention: Even if moving a specific joint, the other joints target position is 
    <td>Data</td><td colspan="2">Command Number, 5</td><td colspan="2">Length, 12+36\*N</td><td colspan="4">Correspondence code</td><td colspan="4">N Data List</td>
  </tr> 
   <tr>
-   <td>Type</td><td colspan="2">uint16_t</td><td colspan="2">uint16_t</td><td colspan="4">uint32_t</td><td colspan="4">uint32_t</td>
+   <td>Type</td><td colspan="2">uint16_t</td><td colspan="2">uint16_t</td><td colspan="4">uint32_t</td><td colspan="4">float</td>
   </tr>
 </table>
 
@@ -324,7 +324,7 @@ Attention: Even if moving a specific joint, the other joints target position is 
    <td>Data</td><td colspan="2">Command Number, 6</td><td colspan="2">Length, 36</td><td colspan="4">Correspondence code</td><td>|X-Y-Z|R-P-Y|Time to target|</td> 
  </tr>
   <tr>
-   <td>Type</td><td colspan="2">uint16_t</td><td colspan="2">uint16_t</td><td colspan="4">uint32_t</td><td>float</td>
+   <td>Type</td><td colspan="2">uint16_t</td><td colspan="2">uint16_t</td><td colspan="4">float</td><td>float</td>
   </tr>
 </table>
 
