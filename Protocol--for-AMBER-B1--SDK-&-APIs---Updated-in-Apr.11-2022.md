@@ -29,8 +29,8 @@
 
 > **Joint ID**: rang 1~9. 1-7 means robotic arm joint, 8 means Gripper V1, 9 means Gripper V2.
 
-> **Correspondence identification**: This field used in request command is customized by developpe, and must be attached in reply message. 
-    By this way we add the reponse feature for UDP communication to show whether there is udp packet loss. We suggest this identification creased once per request to avoid to be conflict with the different request.     
+> **Correspondence code**: This field used in request command is customized by developpe, and must be attached in reply message. 
+    By this way we add the reponse feature for UDP communication to show whether there is udp packet loss. We suggest this code creased once per request to avoid to be conflict with the different request.     
 
 
 ## **一、 Initialize Robot**
@@ -42,7 +42,7 @@
 > - Length: 10 Bytes，Data is Little End。
 > - 0~1 Bytes, Command Number（uint16\_t） is 10。
 > - 2~3 Bytes, Data Length（uint16\_t），is 10。
-> - 4~7 Bytes, Correspondence identification(uint32\_t)，will be in the Return data。
+> - 4~7 Bytes, Correspondence code(uint32\_t)，will be in the Return data。
 > - 8~9 Bytes(uint16\_t）,0 means Power OFF，1 means Power ON。
 
 <table>
@@ -50,7 +50,7 @@
    <td>Request bytes</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td>
   </tr>
   <tr>
-   <td>Data</td><td colspan="2">Command Number, 10</td><td colspan="2">Length, 10</td><td colspan="4">Correspondence identification</td><td colspan="2">0: POWER OFF，1: ON</td> 
+   <td>Data</td><td colspan="2">Command Number, 10</td><td colspan="2">Length, 10</td><td colspan="4">Correspondence code</td><td colspan="2">0: POWER OFF，1: ON</td> 
  </tr>
   <tr>
    <td>Type</td><td colspan="2">uint16_t</td><td colspan="2">uint16_t</td><td colspan="4">uint32_t</td><td colspan="2">uint16_t</td>
@@ -69,7 +69,7 @@
    <td>Return bytes</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td>
   </tr>
   <tr>
-   <td>Data</td><td colspan="2">Command Number, 10</td><td colspan="2">Length, 9</td><td colspan="4">Correspondence identification</td><td colspan="1">0: Failure，1: Success</td> 
+   <td>Data</td><td colspan="2">Command Number, 10</td><td colspan="2">Length, 9</td><td colspan="4">Correspondence code</td><td colspan="1">0: Failure，1: Success</td> 
  </tr>
   <tr>
    <td>Type</td><td colspan="9">uint8_t</td>
@@ -84,14 +84,14 @@ The command to check the listening mode status (Ready to work)
 > - Length 8 Bytes，Data is Little End。
 > - 0~1 Bytes: Command Number（uint16\_t）, 11。
 > - 2~3 Bytes: Data length（uint16\_t），8。
-> - 4~7 Bytes: Correspondence identification(uint32\_t)，will be attached in the Return Data。
+> - 4~7 Bytes: Correspondence code(uint32\_t)，will be attached in the Return Data。
 
 <table>
   <tr>
    <td>Request bytes</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td>
   </tr>
   <tr>
-   <td>Data</td><td colspan="2">Command Number, 11</td><td colspan="2">Length, 8</td><td colspan="4">Correspondence identification</td> 
+   <td>Data</td><td colspan="2">Command Number, 11</td><td colspan="2">Length, 8</td><td colspan="4">Correspondence code</td> 
  </tr>
   <tr>
    <td>Type</td><td colspan="2">uint16_t</td><td colspan="2">uint16_t</td><td colspan="4">uint32_t</td>
@@ -107,7 +107,7 @@ The command to check the listening mode status (Ready to work)
    <td>First 8 Btyes</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td>
   </tr>
   <tr>
-   <td>Data</td><td colspan="2">Command Number, 11</td><td colspan="2">Length, 15</td><td colspan="4">Correspondence identification</td> 
+   <td>Data</td><td colspan="2">Command Number, 11</td><td colspan="2">Length, 15</td><td colspan="4">Correspondence code</td> 
  </tr>
   <tr>
    <td>Type</td><td colspan="2">uint16_t</td><td colspan="2">uint16_t</td><td colspan="4">uint32_t</td>
@@ -137,7 +137,7 @@ The command to check the listening mode status (Ready to work)
 > - Length: 12 Bytes，Little End。
 > - 0~1 Bytes: Command Number（uint16\_t） is 7。
 > - 2~3 Bytes: Command Length(=（uint16\_t），is 12。
-> - 4~7 Bytes: Correspondence identification(uint32\_t)，will be attached in the Return Data。
+> - 4~7 Bytes: Correspondence code(uint32\_t)，will be attached in the Return Data。
 > - 8\~11 Bytes: （uint32\_t）the specific joint ID to calibrate（range: 1\~9）。
 
 <table>
@@ -161,7 +161,7 @@ The command to check the listening mode status (Ready to work)
    <td>Return bytes</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td>
   </tr>
   <tr>
-   <td>Data</td><td colspan="2">Command Number, 7</td><td colspan="2">Length, 9</td><td colspan="4">Correspondence identification</td><td>0: Failure，1: Success</td> 
+   <td>Data</td><td colspan="2">Command Number, 7</td><td colspan="2">Length, 9</td><td colspan="4">Correspondence code</td><td>0: Failure，1: Success</td> 
  </tr>
   <tr>
    <td>Type</td><td colspan="9">uint8_t</td>
@@ -176,14 +176,14 @@ The command to check the listening mode status (Ready to work)
 > - Length is 8 Bytes，Data is Little End。
 > - 0~1 Bytes, Command Number（uint16\_t） is 1。
 > - 2~3 Bytes, Command Length（uint16\_t） is 8。
-> - 4~7 Bytes, Correspondence identification(uint32\_t)，attached by the end of Return Data。
+> - 4~7 Bytes, Correspondence code(uint32\_t)，attached by the end of Return Data。
 
 <table>
   <tr>
    <td>Request bytes</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td>
   </tr>
   <tr>
-   <td>Data</td><td colspan="2">Command Number, 1</td><td colspan="2">Length, 8</td><td colspan="4">Correspondence identification</td> 
+   <td>Data</td><td colspan="2">Command Number, 1</td><td colspan="2">Length, 8</td><td colspan="4">Correspondence code</td> 
  </tr>
   <tr>
    <td>Type</td><td colspan="2">uint16_t</td><td colspan="2">uint16_t</td><td colspan="4">uint32_t</td>
@@ -199,7 +199,7 @@ The command to check the listening mode status (Ready to work)
    <td>First 8 bytes</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td>
   </tr>
   <tr>
-   <td>Data</td><td colspan="2">Command Number, 1</td><td colspan="2">Length, 120</td><td colspan="4">Correspondence identification</td>
+   <td>Data</td><td colspan="2">Command Number, 1</td><td colspan="2">Length, 120</td><td colspan="4">Correspondence code</td>
  </tr>
   <tr>
    <td>Type</td><td colspan="8">uint8_t</td>
@@ -231,7 +231,7 @@ Attention: Even if moving a specific joint, the other joints target position is 
    <td>Request bytes</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8~43</td>
   </tr>
   <tr>
-   <td>Data</td><td colspan="2">Command Number, 4</td><td colspan="2">Length, 44</td><td colspan="4">Correspondence identification</td><td>Joint target position | Time to target</td>
+   <td>Data</td><td colspan="2">Command Number, 4</td><td colspan="2">Length, 44</td><td colspan="4">Correspondence code</td><td>Joint target position | Time to target</td>
  </tr>
   <tr>
    <td>Type</td><td colspan="2">uint16_t</td><td colspan="2">uint16_t</td><td colspan="4">uint32_t</td><td colspan="4">uint32_t</td>
@@ -249,7 +249,7 @@ Attention: Even if moving a specific joint, the other joints target position is 
    <td>Return bytes</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td>
   </tr>
   <tr>
-   <td>Data</td><td colspan="2">Command Number, 4</td><td colspan="2">Length, 9</td><td colspan="4">Correspondence identification</td><td colspan="1">0: Failure，1: Success</td> 
+   <td>Data</td><td colspan="2">Command Number, 4</td><td colspan="2">Length, 9</td><td colspan="4">Correspondence code</td><td colspan="1">0: Failure，1: Success</td> 
  </tr>
   <tr>
    <td>Type</td><td colspan="9">uint8_t</td>
@@ -268,7 +268,7 @@ Attention: Even if moving a specific joint, the other joints target position is 
    <td>First 12 bytes</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td>
   </tr>
   <tr>
-   <td>Data</td><td colspan="2">Command Number, 5</td><td colspan="2">Length, 12+36\*N</td><td colspan="4">Correspondence identification</td><td colspan="4">N Data List</td>
+   <td>Data</td><td colspan="2">Command Number, 5</td><td colspan="2">Length, 12+36\*N</td><td colspan="4">Correspondence code</td><td colspan="4">N Data List</td>
  </tr> 
   <tr>
    <td>Type</td><td colspan="2">uint16_t</td><td colspan="2">uint16_t</td><td colspan="4">uint32_t</td><td colspan="4">uint32_t</td>
@@ -301,7 +301,7 @@ Attention: Even if moving a specific joint, the other joints target position is 
    <td>Return bytes</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td>
   </tr>
   <tr>
-   <td>Data</td><td colspan="2">Command Number, 5</td><td colspan="2">Length, 9</td><td colspan="4">Correspondence identification</td><td>0: Failure，1: Success</td> 
+   <td>Data</td><td colspan="2">Command Number, 5</td><td colspan="2">Length, 9</td><td colspan="4">Correspondence code</td><td>0: Failure，1: Success</td> 
  </tr>
   <tr>
    <td>Type</td><td colspan="9">uint8_t</td>
@@ -318,7 +318,7 @@ Attention: Even if moving a specific joint, the other joints target position is 
    <td>Return bytes</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8~35</td>
   </tr>
   <tr>
-   <td>Data</td><td colspan="2">Command Number, 6</td><td colspan="2">Length, 36</td><td colspan="4">Correspondence identification</td><td>|X-Y-Z|R-P-Y|Time to target|</td> 
+   <td>Data</td><td colspan="2">Command Number, 6</td><td colspan="2">Length, 36</td><td colspan="4">Correspondence code</td><td>|X-Y-Z|R-P-Y|Time to target|</td> 
  </tr>
   <tr>
    <td>Type</td><td colspan="2">uint16_t</td><td colspan="2">uint16_t</td><td colspan="4">uint32_t</td><td>uint32_t</td>
@@ -335,7 +335,7 @@ Attention: Even if moving a specific joint, the other joints target position is 
    <td>Return bytes</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td>
   </tr>
   <tr>
-   <td>Data</td><td colspan="2">Command Number, 6</td><td colspan="2">Length, 9</td><td colspan="4">Correspondence identification</td><td>0: Failure，1: Success, 2: ik error</td> 
+   <td>Data</td><td colspan="2">Command Number, 6</td><td colspan="2">Length, 9</td><td colspan="4">Correspondence code</td><td>0: Failure，1: Success, 2: ik error</td> 
  </tr>
   <tr>
    <td>Type</td><td colspan="9">uint8_t</td>
@@ -350,14 +350,14 @@ Attention: Even if moving a specific joint, the other joints target position is 
 > - Length 8 Bytes，Data isLittle End。
 > - 0~1 Bytes means Command Number（uint16\_t）, 1。
 > - 2~3 Bytesis means Command Length（uint16\_t）, 8。
-> - 4~7 Bytes means Correspondence identification，attached by the end of Return Data。
+> - 4~7 Bytes means Correspondence code，attached by the end of Return Data。
 
 <table>
   <tr>
    <td>Request bytes</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td>
   </tr>
   <tr>
-   <td>Data</td><td colspan="2">Command Number, 2</td><td colspan="2">Length, 8</td><td colspan="4">Correspondence identification</td> 
+   <td>Data</td><td colspan="2">Command Number, 2</td><td colspan="2">Length, 8</td><td colspan="4">Correspondence code</td> 
  </tr>
   <tr>
    <td>Type</td><td colspan="2">uint16_t</td><td colspan="2">uint16_t</td><td colspan="4">uint32_t</td>
@@ -373,7 +373,7 @@ Attention: Even if moving a specific joint, the other joints target position is 
    <td>Return bytes</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td>
   </tr>
   <tr>
-   <td>Data</td><td colspan="2">Command Number, 2</td><td colspan="2">Length, 9</td><td colspan="4">Correspondence identification</td><td>result<br>0/1/2</td> 
+   <td>Data</td><td colspan="2">Command Number, 2</td><td colspan="2">Length, 9</td><td colspan="4">Correspondence code</td><td>result<br>0/1/2</td> 
  </tr>
   <tr>
    <td>Type</td><td colspan="9">uint8_t</td>
@@ -395,7 +395,7 @@ Attention: Even if moving a specific joint, the other joints target position is 
    <td>Request bytes</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td>
   </tr>
   <tr>
-   <td>Data</td><td colspan="2">Command Number, 3</td><td colspan="2">Length, 8</td><td colspan="4">Correspondence identification</td> 
+   <td>Data</td><td colspan="2">Command Number, 3</td><td colspan="2">Length, 8</td><td colspan="4">Correspondence code</td> 
  </tr>
   <tr>
    <td>Type</td><td colspan="2">uint16_t</td><td colspan="2">uint16_t</td><td colspan="4">uint32_t</td>
@@ -412,7 +412,7 @@ Attention: Even if moving a specific joint, the other joints target position is 
    <td>Return bytes</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td>
   </tr>
   <tr>
-   <td>Data</td><td colspan="2">Command Number, 3</td><td colspan="2">Length, 9</td><td colspan="4">Correspondence identification</td><td>Result<br>0/1</td> 
+   <td>Data</td><td colspan="2">Command Number, 3</td><td colspan="2">Length, 9</td><td colspan="4">Correspondence code</td><td>Result<br>0/1</td> 
  </tr>
   <tr>
    <td>Type</td><td colspan="9">uint8_t</td>
@@ -431,14 +431,14 @@ Attention: Even if moving a specific joint, the other joints target position is 
 > - Length: 8 Bytes，Little End。
 > - 0~1 Bytes: Command Number（uint16\_t）, 8。
 > - 2~3 Bytes: Command Length（uint16\_t）, 8。
-> - 4~7 Bytes: Correspondence identification，attached by the end of Return Data。
+> - 4~7 Bytes: Correspondence code，attached by the end of Return Data。
 
 <table>
   <tr>
    <td>Request bytes</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td>
   </tr>
   <tr>
-   <td>Data</td><td colspan="2">Command Number, 8</td><td colspan="2">Length, 8</td><td colspan="4">Correspondence identification</td> 
+   <td>Data</td><td colspan="2">Command Number, 8</td><td colspan="2">Length, 8</td><td colspan="4">Correspondence code</td> 
  </tr>
   <tr>
    <td>Type</td><td colspan="2">uint16_t</td><td colspan="2">uint16_t</td><td colspan="4">uint32_t</td>
@@ -454,7 +454,7 @@ Attention: Even if moving a specific joint, the other joints target position is 
    <td>Return bytes</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td>
   </tr>
   <tr>
-   <td>Data</td><td colspan="2">Command Number, 8</td><td colspan="2">Length, 9</td><td colspan="4">Correspondence identification</td><td>Result<br>0/1</td> 
+   <td>Data</td><td colspan="2">Command Number, 8</td><td colspan="2">Length, 9</td><td colspan="4">Correspondence code</td><td>Result<br>0/1</td> 
  </tr>
   <tr>
    <td>Type</td><td colspan="9">uint8_t</td>
@@ -468,7 +468,7 @@ Attention: Even if moving a specific joint, the other joints target position is 
 > - Length: 13 Bytes，Little End
 > - 0~1 Bytes, Command Number（uint16\_t）, 9
 > - 2~3 Bytes: Command Length（uint16\_t）， 8
-> - 4~7 Bytes: Correspondence identification， attached by the end of Return Data.
+> - 4~7 Bytes: Correspondence code， attached by the end of Return Data.
 > - 8~9 Bytes（uint16\_t）,0 means to Release，1 means to Hold.
 > - 10\~11 Bytes（uint16\_t）, the Intensity of holding(range: 1\~300)；default 10.
 > - The 12th byte represents Gripper ID, value=0 means 0x18 (Gripper V1) ; Value=1 means 0x19(Gripper V2)
@@ -478,7 +478,7 @@ Attention: Even if moving a specific joint, the other joints target position is 
    <td>First 12 bytes</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td>
   </tr>
   <tr>
-   <td>Data</td><td colspan="2">Command Number, 9</td><td colspan="2">Length, 12</td><td colspan="4">Correspondence identification</td><td colspan="2">Action<br>0: Release|1: Hold></td><td colspan="2">Intensity</td>
+   <td>Data</td><td colspan="2">Command Number, 9</td><td colspan="2">Length, 12</td><td colspan="4">Correspondence code</td><td colspan="2">Action<br>0: Release|1: Hold></td><td colspan="2">Intensity</td>
  </tr> 
   <tr>
    <td>Type</td><td colspan="2">uint16_t</td><td colspan="2">uint16_t</td><td colspan="4">uint32_t</td><td colspan="2">uint16_t</td><td colspan="2">uint16_t</td>
@@ -496,7 +496,7 @@ Attention: Even if moving a specific joint, the other joints target position is 
    <td>Return bytes</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td>
   </tr>
   <tr>
-   <td>Data</td><td colspan="2">Command Number, 9</td><td colspan="2">Length, 9</td><td colspan="4">Correspondence identification</td><td>Result: 0/1</td> 
+   <td>Data</td><td colspan="2">Command Number, 9</td><td colspan="2">Length, 9</td><td colspan="4">Correspondence code</td><td>Result: 0/1</td> 
  </tr>
   <tr>
    <td>Type</td><td colspan="9">uint8_t</td>
