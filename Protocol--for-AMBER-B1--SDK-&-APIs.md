@@ -195,7 +195,7 @@ The command to check the listening mode status (Ready to work)
 </table>
 
 **Return：**
-> - Length is 120 Bytes。
+> - Length is 124 Bytes。
 > - The first 8 Bytes
 
 <table>
@@ -203,14 +203,14 @@ The command to check the listening mode status (Ready to work)
    <td>First 8 bytes</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td>
   </tr>
   <tr>
-   <td>Data</td><td colspan="2">Command Number, 1</td><td colspan="2">Length, 120</td><td colspan="4">Correspondence code</td>
+   <td>Data</td><td colspan="2">Command Number, 1</td><td colspan="2">Length, 124</td><td colspan="4">Correspondence code</td>
  </tr>
   <tr>
    <td>Type</td><td colspan="8">uint8_t per byte</td>
   </tr>
 </table>
 
-> - The last 112 Bytes are |Joint ID 1\~7 position|Joint ID 1\~7 speed| X-Y-Z |Roll-Pitch-Yaw|XYZ speed|R-P-Y angular speed|Arm Angle|
+> - The last 116 Bytes are |Joint ID 1\~8 position|Joint ID 1\~8 speed| X-Y-Z |Roll-Pitch-Yaw|XYZ speed|R-P-Y angular speed|Arm Angle|
 > - Data type of 112 bytes is float. Every specific status of a joint has 4 bytes, uint8_t per byte.
 
 <table>
@@ -221,6 +221,8 @@ The command to check the listening mode status (Ready to work)
    <td>Type</td><td colspan="7">float</td>
   </tr>
 </table>
+
+> - Joint movement is not for gripper control, so the data of the joint 8 is filled with 0.
 
  ### **2. Single Joint move once**
 
@@ -235,12 +237,14 @@ Attention: Even if moving a specific joint, the other joints target position is 
    <td>Request bytes</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8~43</td>
   </tr>
   <tr>
-   <td>Data</td><td colspan="2">Command Number, 4</td><td colspan="2">Length, 44</td><td colspan="4">Correspondence code</td><td>Joint target position | Time to target</td>
+   <td>Data</td><td colspan="2">Command Number, 4</td><td colspan="2">Length, 44</td><td colspan="4">Correspondence code</td><td>Joint 1-8 target position | Time to target</td>
  </tr>
   <tr>
    <td>Type</td><td colspan="2">uint16_t</td><td colspan="2">uint16_t</td><td colspan="4">uint32_t</td><td colspan="4">float</td>
   </tr>
 </table>
+
+> - Joint movement is not for gripper control, so the data of the joint 8 is filled with 0.
 
  **Return：**
 
@@ -287,12 +291,14 @@ Attention: Even if moving a specific joint, the other joints target position is 
    <td>Every 36 bytes of N</td><td> 12~35 </td> 
   </tr>
   <tr>
-   <td>Data</td><td>Joint ID 1~7 target position  | Time to target</td>
+   <td>Data</td><td>Joint ID 1~8 target position  | Time to target</td>
  </tr> 
   <tr>
    <td>Type</td><td>float</td>
   </tr>
 </table>
+
+> - Joint movement is not for gripper control, so the data of the joint 8 is filled with 0.
 
  **Return：**
 
