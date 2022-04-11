@@ -1,5 +1,4 @@
-`Updated in Apr.11 2022`
-
+`Updated in Apr 11 2022`
 - [Units & Definitions:](#units--Definitions)
 - [**一、 Initialize Robot**](#一-initialize-robot)
   - [**1.Power ON/OFF**](#1power-onoff)
@@ -34,6 +33,7 @@
 > **Correspondence code**: This field used in request command is customized by developpe, and must be attached in reply message. 
     By this way we add the reponse feature for UDP communication to show whether there is udp packet loss. We suggest this code creased once per request to avoid to be conflict with the different request.     
 
+> **Most of the command control axis 1~7, unless specified statement of including gripper control by Joint ID of 8 or 9.  
 
 ## **一、 Initialize Robot**
  ### **1.Power ON/OFF**
@@ -74,7 +74,7 @@
    <td>Data</td><td colspan="2">Command Number, 10</td><td colspan="2">Length, 9</td><td colspan="4">Correspondence code</td><td colspan="1">0: Failure，1: Success</td> 
  </tr>
   <tr>
-   <td>Type</td><td colspan="9">uint8_t</td>
+   <td>Type</td><td colspan="9">uint8_t per byte</td>
   </tr>
 </table>
 
@@ -118,7 +118,7 @@ The command to check the listening mode status (Ready to work)
 
 > - The last 7 Bytes：|1~7 means Joint status| ，if anyone is 0, that means the robot is not ready yet.
 > - Joint ID returned is 1~9，type is uint8.
-> - **Joint ID of 8, represents Gripper V1, 9 means Gripper V2
+> - Joint ID of 8, represents Gripper V1, 9 means Gripper V2
 
 <table>
   <tr>
@@ -128,7 +128,7 @@ The command to check the listening mode status (Ready to work)
    <td>Data</td><td colspan="7">Joint 1~7 status</td> 
  </tr>
   <tr>
-   <td>Type</td><td colspan="7">uint8_t</td>
+   <td>Type</td><td colspan="7">uint8_t per byte</td>
   </tr>
 </table>
 
@@ -147,12 +147,14 @@ The command to check the listening mode status (Ready to work)
    <td>Request bytes</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td>
   </tr>
   <tr>
-   <td>Data</td><td colspan="2">Command Number, 7</td><td colspan="2">Length, 12</td><td colspan="4">Joint ID</td><td colspan="4">Joint ID to be calibrated<br>1~9</td>
+   <td>Data</td><td colspan="2">Command Number, 7</td><td colspan="2">Length, 12</td><td colspan="4">Correspondence code</td><td colspan="4">Joint ID to be calibrated<br>1~9</td>
  </tr> 
   <tr>
    <td>Type</td><td colspan="2">uint16_t</td><td colspan="2">uint16_t</td><td colspan="4">uint32_t</td><td colspan="4">uint32_t</td>
   </tr>
 </table>
+
+> -Joint ID of 8, represents Gripper V1, 9 means Gripper V2
 
  **Return：**
 > - Length: 9 Bytes。
@@ -166,7 +168,7 @@ The command to check the listening mode status (Ready to work)
    <td>Data</td><td colspan="2">Command Number, 7</td><td colspan="2">Length, 9</td><td colspan="4">Correspondence code</td><td>0: Failure，1: Success</td> 
  </tr>
   <tr>
-   <td>Type</td><td colspan="9">uint8_t</td>
+   <td>Type</td><td colspan="9">uint8_t per byte</td>
   </tr>
 </table>
 
@@ -204,12 +206,12 @@ The command to check the listening mode status (Ready to work)
    <td>Data</td><td colspan="2">Command Number, 1</td><td colspan="2">Length, 120</td><td colspan="4">Correspondence code</td>
  </tr>
   <tr>
-   <td>Type</td><td colspan="8">uint8_t</td>
+   <td>Type</td><td colspan="8">uint8_t per byte</td>
   </tr>
 </table>
 
 > - The last 112 Bytes are |Joint ID 1\~7 position|Joint ID 1\~7 speed| X-Y-Z |Roll-Pitch-Yaw|XYZ speed|R-P-Y angular speed|Arm Angle|
-> - All data type is float。
+> - Data type of 112 bytes is float. As above, every field of specific joint status has 4 bytes, uint8_t per byte.
 
 <table>
   <tr>
@@ -236,9 +238,12 @@ Attention: Even if moving a specific joint, the other joints target position is 
    <td>Data</td><td colspan="2">Command Number, 4</td><td colspan="2">Length, 44</td><td colspan="4">Correspondence code</td><td>Joint target position | Time to target</td>
  </tr>
   <tr>
-   <td>Type</td><td colspan="2">uint16_t</td><td colspan="2">uint16_t</td><td colspan="4">uint32_t</td><td colspan="4">uint32_t</td>
+   <td>Type</td><td colspan="2">uint16_t</td><td colspan="2">uint16_t</td><td colspan="4">uint32_t</td><td colspan="4">uint32_t per field</td>
   </tr>
 </table>
+
+> - A field means a specific joint's position/speed/time to target data.
+> - Every field of specific joint status has 4 bytes, uint8_t per byte, that means uint32_t per field
 
 
  **Return：**
@@ -254,7 +259,7 @@ Attention: Even if moving a specific joint, the other joints target position is 
    <td>Data</td><td colspan="2">Command Number, 4</td><td colspan="2">Length, 9</td><td colspan="4">Correspondence code</td><td colspan="1">0: Failure，1: Success</td> 
  </tr>
   <tr>
-   <td>Type</td><td colspan="9">uint8_t</td>
+   <td>Type</td><td colspan="9">uint8_t per byte</td>
   </tr>
 </table>
 
@@ -286,12 +291,15 @@ Attention: Even if moving a specific joint, the other joints target position is 
    <td>Every 36 bytes of N</td><td> 12~35 </td> 
   </tr>
   <tr>
-   <td>Data</td><td>Joint ID 1~7 position | Time to target</td>
+   <td>Data</td><td>Joint ID 1~7 target position  | Time to target</td>
  </tr> 
   <tr>
-   <td>Type</td><td>uint32_t</td>
+   <td>Type</td><td>uint32_t per field</td>
   </tr>
 </table>
+
+> - A field means a specific joint's position/speed/time to target data.
+> - Every field of specific joint status has 4 bytes, uint8_t per byte, that means uint32_t per field
 
  **Return：**
 
@@ -323,9 +331,12 @@ Attention: Even if moving a specific joint, the other joints target position is 
    <td>Data</td><td colspan="2">Command Number, 6</td><td colspan="2">Length, 36</td><td colspan="4">Correspondence code</td><td>|X-Y-Z|R-P-Y|Time to target|</td> 
  </tr>
   <tr>
-   <td>Type</td><td colspan="2">uint16_t</td><td colspan="2">uint16_t</td><td colspan="4">uint32_t</td><td>uint32_t</td>
+   <td>Type</td><td colspan="2">uint16_t</td><td colspan="2">uint16_t</td><td colspan="4">uint32_t</td><td>uint32_t per field</td>
   </tr>
 </table>
+
+> - A field means a specific joint's position/speed/time to target data.
+> - Every field of specific joint status has 4 bytes, uint8_t per byte, that means uint32_t per field
 
  **Return：**
 
@@ -378,7 +389,7 @@ Attention: Even if moving a specific joint, the other joints target position is 
    <td>Data</td><td colspan="2">Command Number, 2</td><td colspan="2">Length, 9</td><td colspan="4">Correspondence code</td><td>result<br>0/1/2</td> 
  </tr>
   <tr>
-   <td>Type</td><td colspan="9">uint8_t</td>
+   <td>Type</td><td colspan="9">uint8_t per byte</td>
   </tr>
 </table>
 
@@ -417,7 +428,7 @@ Attention: Even if moving a specific joint, the other joints target position is 
    <td>Data</td><td colspan="2">Command Number, 3</td><td colspan="2">Length, 9</td><td colspan="4">Correspondence code</td><td>Result<br>0/1</td> 
  </tr>
   <tr>
-   <td>Type</td><td colspan="9">uint8_t</td>
+   <td>Type</td><td colspan="9">uint8_t per byte</td>
   </tr>
 </table>
 
@@ -501,6 +512,6 @@ Attention: Even if moving a specific joint, the other joints target position is 
    <td>Data</td><td colspan="2">Command Number, 9</td><td colspan="2">Length, 9</td><td colspan="4">Correspondence code</td><td>Result: 0/1</td> 
  </tr>
   <tr>
-   <td>Type</td><td colspan="9">uint8_t</td>
+   <td>Type</td><td colspan="9">uint8_t per byte</td>
   </tr>
 </table>
