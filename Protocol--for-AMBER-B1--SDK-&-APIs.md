@@ -320,14 +320,14 @@ Attention: Even if moving a specific joint, the other joints target position is 
 ### **4. Cartesian control**
 
  **Request:：**
-> - Length: 36 Bytes，Little End。
+> - Length: 40 Bytes，Little End。
 
 <table>
   <tr>
-   <td>Return bytes</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8~35</td>
+   <td>Return bytes</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8~39</td>
   </tr>
   <tr>
-   <td>Data</td><td colspan="2">Command Number, 6</td><td colspan="2">Length, 36</td><td colspan="4">Correspondence code</td><td>|X-Y-Z|R-P-Y|Time to target|</td> 
+   <td>Data</td><td colspan="2">Command Number, 6</td><td colspan="2">Length, 40</td><td colspan="4">Correspondence code</td><td>|X-Y-Z|R-P-Y|Arm angle|Time to target|</td> 
  </tr>
   <tr>
    <td>Type</td><td colspan="2">uint16_t</td><td colspan="2">uint16_t</td><td colspan="4">float</td><td>float</td>
