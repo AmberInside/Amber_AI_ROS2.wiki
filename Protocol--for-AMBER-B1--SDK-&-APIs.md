@@ -1,4 +1,4 @@
-`Updated in Apr 11 2022`
+`Updated in Dec 11 2022`
 - [Units & Definitions:](#units--Definitions)
 - [**一、 Initialize Robot**](#一-initialize-robot)
   - [**1.Power ON/OFF**](#1power-onoff)
@@ -44,7 +44,7 @@
 > - Length: 10 Bytes，Data is Little End。
 > - 0~1 Bytes, Command Number（uint16\_t） is 10。
 > - 2~3 Bytes, Data Length（uint16\_t），is 10。
-> - 4~7 Bytes, Correspondence code(uint32\_t)，will be in the Return data。
+> - 4~7 Bytes, Correspondence code(uint32\_t)，random number under 9 digits. This code in return data should be same as sent for data verfication。
 > - 8~9 Bytes(uint16\_t）,0 means Power OFF，1 means Power ON。
 
 <table>
@@ -52,7 +52,10 @@
    <td>Request bytes</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td>
   </tr>
   <tr>
-   <td>Data</td><td colspan="2">Command Number, 10</td><td colspan="2">Length, 10</td><td colspan="4">Correspondence code</td><td colspan="2">0: POWER OFF，1: ON</td> 
+   <td>Data field</td><td colspan="2">Command Number</td><td colspan="2"> Data Length</td><td colspan="4">Correspondence code</td><td colspan="2">POWER status<br>0:OFF/1:ON</td> 
+ </tr>
+  <tr>
+   <td>Data</td><td colspan="2">10</td><td colspan="2">10</td><td colspan="4">Random number 9 digits</td><td colspan="2">0 | 1</td> 
  </tr>
   <tr>
    <td>Type</td><td colspan="2">uint16_t</td><td colspan="2">uint16_t</td><td colspan="4">uint32_t</td><td colspan="2">uint16_t</td>
@@ -74,7 +77,8 @@
    <td>Data</td><td colspan="2">Command Number, 10</td><td colspan="2">Length, 9</td><td colspan="4">Correspondence code</td><td colspan="1">0: Failure，1: Success</td> 
  </tr>
   <tr>
-   <td>Type</td><td colspan="9">uint8_t per byte</td>
+    <td>Type</td><td colspan="2">uint16_t</td><td colspan="2">uint16_t</td><td colspan="4">uint32_t</td><td>uint8_t</td>
+  </tr>
   </tr>
 </table>
 
@@ -86,7 +90,7 @@ The command to check the listening mode status (Ready to work)
 > - Length 8 Bytes，Data is Little End。
 > - 0~1 Bytes: Command Number（uint16\_t）, 11。
 > - 2~3 Bytes: Data length（uint16\_t），8。
-> - 4~7 Bytes: Correspondence code(uint32\_t)，will be attached in the Return Data。
+> - 4~7 Bytes: Correspondence code(uint32\_t)，random number under 9 digits. This code in return data should be same as sent for data verfication。
 
 <table>
   <tr>
@@ -128,7 +132,7 @@ The command to check the listening mode status (Ready to work)
    <td>Data</td><td colspan="7">Joint 1~7 status</td> 
  </tr>
   <tr>
-   <td>Type</td><td colspan="7">uint8_t per byte</td>
+   <td>Type</td><td colspan="7">uint8_t</td>
   </tr>
 </table>
 
@@ -139,7 +143,7 @@ The command to check the listening mode status (Ready to work)
 > - Length: 12 Bytes，Little End。
 > - 0~1 Bytes: Command Number（uint16\_t） is 7。
 > - 2~3 Bytes: Command Length(=（uint16\_t），is 12。
-> - 4~7 Bytes: Correspondence code(uint32\_t)，will be attached in the Return Data。
+> - 4~7 Bytes: Correspondence code(uint32\_t)，random number under 9 digits. This code in return data should be same as sent for data verfication。
 > - 8\~11 Bytes: （uint32\_t）the specific joint ID to calibrate（range: 1\~9）。
 
 <table>
@@ -147,7 +151,7 @@ The command to check the listening mode status (Ready to work)
    <td>Request bytes</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td>
   </tr>
   <tr>
-   <td>Data</td><td colspan="2">Command Number, 7</td><td colspan="2">Length, 12</td><td colspan="4">Correspondence code</td><td colspan="4">Joint ID to be calibrated<br>1~9</td>
+   <td>Data</td><td colspan="2">Command Number, 7</td><td colspan="2">Length, 12</td><td colspan="4">Correspondence code</td><td colspan="4">Joint ID to be calibrated<br>any of 1~9</td>
  </tr> 
   <tr>
    <td>Type</td><td colspan="2">uint16_t</td><td colspan="2">uint16_t</td><td colspan="4">uint32_t</td><td colspan="4">uint32_t</td>
@@ -168,7 +172,7 @@ The command to check the listening mode status (Ready to work)
    <td>Data</td><td colspan="2">Command Number, 7</td><td colspan="2">Length, 9</td><td colspan="4">Correspondence code</td><td>0: Failure，1: Success</td> 
  </tr>
   <tr>
-   <td>Type</td><td colspan="9">uint8_t per byte</td>
+   <td>Type</td><td colspan="2">uint16_t</td><td colspan="2">uint16_t</td><td colspan="4">uint32_t</td><td>uint8_t</td>
   </tr>
 </table>
 
@@ -187,7 +191,10 @@ The command to check the listening mode status (Ready to work)
    <td>Request bytes</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td>
   </tr>
   <tr>
-   <td>Data</td><td colspan="2">Command Number, 1</td><td colspan="2">Length, 8</td><td colspan="4">Correspondence code</td> 
+   <td>Items</td><td colspan="2">Command Number</td><td colspan="2">Length</td><td colspan="4">Correspondence code</td> 
+ </tr>
+<tr>
+   <td>Data</td><td colspan="2">  1</td><td colspan="2">8</td><td colspan="4">Random number</td> 
  </tr>
   <tr>
    <td>Type</td><td colspan="2">uint16_t</td><td colspan="2">uint16_t</td><td colspan="4">uint32_t</td>
@@ -206,7 +213,7 @@ The command to check the listening mode status (Ready to work)
    <td>Data</td><td colspan="2">Command Number, 1</td><td colspan="2">Length, 124</td><td colspan="4">Correspondence code</td>
  </tr>
   <tr>
-   <td>Type</td><td colspan="8">uint8_t per byte</td>
+    <td>Type</td><td colspan="2">uint16_t</td><td colspan="2">uint16_t</td><td colspan="4">uint32_t</td>
   </tr>
 </table>
 
@@ -259,7 +266,7 @@ Attention: Even if moving a specific joint, the other joints target position is 
    <td>Data</td><td colspan="2">Command Number, 4</td><td colspan="2">Length, 9</td><td colspan="4">Correspondence code</td><td colspan="1">0: Failure，1: Success</td> 
  </tr>
   <tr>
-   <td>Type</td><td colspan="9">uint8_t per byte</td>
+   <td>Type</td><td colspan="2">uint16_t</td><td colspan="2">uint16_t</td><td colspan="4">uint32_t</td><td>uint8_t</td>
   </tr>
 </table>
 
@@ -313,7 +320,7 @@ Attention: Even if moving a specific joint, the other joints target position is 
    <td>Data</td><td colspan="2">Command Number, 5</td><td colspan="2">Length, 9</td><td colspan="4">Correspondence code</td><td>0: Failure，1: Success</td> 
  </tr>
   <tr>
-   <td>Type</td><td colspan="9">uint8_t</td>
+   <td>Type</td><td colspan="2">uint16_t</td><td colspan="2">uint16_t</td><td colspan="4">uint32_t</td><td>uint8_t</td>
   </tr>
 </table>
 
@@ -327,7 +334,7 @@ Attention: Even if moving a specific joint, the other joints target position is 
    <td>Return bytes</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8~39</td>
   </tr>
   <tr>
-   <td>Data</td><td colspan="2">Command Number, 6</td><td colspan="2">Length, 40</td><td colspan="4">Correspondence code</td><td>|X-Y-Z|R-P-Y|Arm angle|Time to target|</td> 
+   <td>Data</td><td colspan="2">Command Number, 6</td><td colspan="2">Length, 40</td><td colspan="4">Correspondence code</td><td>|X-Y-Z|R-P-Y|arm angle|Time to target|</td> 
  </tr>
   <tr>
    <td>Type</td><td colspan="2">uint16_t</td><td colspan="2">uint16_t</td><td colspan="4">float</td><td>float</td>
@@ -347,7 +354,7 @@ Attention: Even if moving a specific joint, the other joints target position is 
    <td>Data</td><td colspan="2">Command Number, 6</td><td colspan="2">Length, 9</td><td colspan="4">Correspondence code</td><td>0: Failure，1: Success, 2: ik error</td> 
  </tr>
   <tr>
-   <td>Type</td><td colspan="9">uint8_t</td>
+   <td>Type</td><td colspan="2">uint16_t</td><td colspan="2">uint16_t</td><td colspan="4">uint32_t</td><td>uint8_t</td>
   </tr>
 </table>
 
@@ -385,7 +392,7 @@ Attention: Even if moving a specific joint, the other joints target position is 
    <td>Data</td><td colspan="2">Command Number, 2</td><td colspan="2">Length, 9</td><td colspan="4">Correspondence code</td><td>result<br>0/1/2</td> 
  </tr>
   <tr>
-   <td>Type</td><td colspan="9">uint8_t per byte</td>
+   <td>Type</td><td colspan="2">uint16_t</td><td colspan="2">uint16_t</td><td colspan="4">uint32_t</td><td>uint8_t</td>
   </tr>
 </table>
 
@@ -424,7 +431,7 @@ Attention: Even if moving a specific joint, the other joints target position is 
    <td>Data</td><td colspan="2">Command Number, 3</td><td colspan="2">Length, 9</td><td colspan="4">Correspondence code</td><td>Result<br>0/1</td> 
  </tr>
   <tr>
-   <td>Type</td><td colspan="9">uint8_t per byte</td>
+   <td>Type</td><td colspan="2">uint16_t</td><td colspan="2">uint16_t</td><td colspan="4">uint32_t</td><td>uint8_t</td>
   </tr>
 </table>
 
@@ -466,7 +473,7 @@ Attention: Even if moving a specific joint, the other joints target position is 
    <td>Data</td><td colspan="2">Command Number, 8</td><td colspan="2">Length, 9</td><td colspan="4">Correspondence code</td><td>Result<br>0/1</td> 
  </tr>
   <tr>
-   <td>Type</td><td colspan="9">uint8_t</td>
+   <td>Type</td><td colspan="2">uint16_t</td><td colspan="2">uint16_t</td><td colspan="4">uint32_t</td><td>uint8_t</td>
   </tr>
 </table>
 
@@ -484,13 +491,13 @@ Attention: Even if moving a specific joint, the other joints target position is 
 
 <table>
   <tr>
-   <td>First 12 bytes</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td>
+   <td>First 12 bytes</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td>
   </tr>
   <tr>
-   <td>Data</td><td colspan="2">Command Number, 9</td><td colspan="2">Length, 12</td><td colspan="4">Correspondence code</td><td colspan="2">Action<br>0: Release|1: Hold></td><td colspan="2">Intensity</td>
+   <td>Data</td><td colspan="2">Command Number, 9</td><td colspan="2">Length, 13</td><td colspan="4">Correspondence code</td><td colspan="2">Action<br>0: Release|1: Hold></td><td colspan="2">Intensity</td><td colspan="1">0 | 1</td>
  </tr> 
   <tr>
-   <td>Type</td><td colspan="2">uint16_t</td><td colspan="2">uint16_t</td><td colspan="4">uint32_t</td><td colspan="2">uint16_t</td><td colspan="2">uint16_t</td>
+   <td>Type</td><td colspan="2">uint16_t</td><td colspan="2">uint16_t</td><td colspan="4">uint32_t</td><td colspan="2">uint16_t</td><td colspan="2">uint16_t</td><td>uint8_t</td>
   </tr>
 </table>
 
@@ -508,6 +515,6 @@ Attention: Even if moving a specific joint, the other joints target position is 
    <td>Data</td><td colspan="2">Command Number, 9</td><td colspan="2">Length, 9</td><td colspan="4">Correspondence code</td><td>Result: 0/1</td> 
  </tr>
   <tr>
-   <td>Type</td><td colspan="9">uint8_t per byte</td>
+   <td>Type</td><td colspan="2">uint16_t</td><td colspan="2">uint16_t</td><td colspan="4">uint32_t</td><td colspan="2">uint8_t</td>
   </tr>
 </table>
