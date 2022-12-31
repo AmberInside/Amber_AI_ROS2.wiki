@@ -478,6 +478,8 @@ Attention: Even if moving a specific joint, the other joints target position is 
 </table>
 
 ## **四、I\/O Tools**
+Refer: [**Gripper Auto-Calibration**](#3-joint-calibration)
+
 ### **1. Gripper Control**
 
  **Request:：**
