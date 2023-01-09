@@ -218,11 +218,11 @@ The command to check the listening mode status (Ready to work)
 </table>
 
 > - The last 116 Bytes are |Joint ID 1\~8 position|Joint ID 1\~8 speed| X-Y-Z |Roll-Pitch-Yaw|XYZ speed|R-P-Y angular speed|Arm Angle|
-> - Data type of 112 bytes is float. Every specific status of a joint has 4 bytes, uint8_t per byte.
+> - Data type of 116 bytes is float. Every specific status of a joint has 4 bytes.
 
 <table>
   <tr>
-   <td>Last 112 bytes</td><td>Joint 1~7 & Gripper position</td><td>Joint 1~7 & gripper speed</td><td>X-Y-Z position</td><td>R-P-Y</td><td>X-Y-Z speed</td><td>R-P-Y Anglular speed</td><td>Arm Angle</td>
+   <td>Last 116 bytes</td><td>Joint 1~7 & Gripper position</td><td>Joint 1~7 & gripper speed</td><td>X-Y-Z position</td><td>R-P-Y</td><td>X-Y-Z speed</td><td>R-P-Y Anglular speed</td><td>Arm Angle</td>
   </tr>
   <tr>
    <td>Type</td><td colspan="7">float</td>
