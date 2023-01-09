@@ -218,7 +218,7 @@ The command to check the listening mode status (Ready to work)
 </table>
 
 > - The last 116 Bytes are |Joint ID 1\~8 position|Joint ID 1\~8 speed| X-Y-Z |Roll-Pitch-Yaw|XYZ speed|R-P-Y angular speed|Arm Angle|
-> - Data type of 116 bytes is float. Every specific status of a joint has 4 bytes.
+> - Data type of 116 bytes is float. Every specific status of a joint has 4 bytes, uint8_t each byte.
 
 <table>
   <tr>
