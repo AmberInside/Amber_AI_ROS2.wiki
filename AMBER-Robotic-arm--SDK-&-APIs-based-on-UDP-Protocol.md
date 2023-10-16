@@ -177,7 +177,7 @@ The command to check the listening mode status (Ready to work)
 </table>
 
 ## **二、Joint controlling**
- ### **1.Get Joint status**
+ ### **1.Get Joints status**
 
  **Request:：**
 
@@ -231,7 +231,7 @@ The command to check the listening mode status (Ready to work)
 
 > - Joint movement is not for gripper control, so the data of the joint 8 is filled with 0.
 
- ### **2. Single Joint move once**
+ ### **2. Robot/Joints move once**
 
 Attention: Even if moving a specific joint, the other joints target position is filled with the last position. 
 > - ### **Request:：**
@@ -251,7 +251,7 @@ Attention: Even if moving a specific joint, the other joints target position is 
   </tr>
 </table>
 
-> - Joint movement is not for gripper control, so the data of the joint 8 is filled with 0.
+> - Joints movement is not for gripper control, so the data of the joint 8 is filled with 0.
 
  **Return：**
 
@@ -270,7 +270,7 @@ Attention: Even if moving a specific joint, the other joints target position is 
   </tr>
 </table>
 
-### **3. Multi-Joint move**
+### **3. Robot/Joints move multi-time**
 
 **Request Data**
 
@@ -291,7 +291,7 @@ Attention: Even if moving a specific joint, the other joints target position is 
 </table>
 
 > - Every 36 Bytes are |Joint 1~8 position| Time to target|, that is same as the last 36 byte in the "Single Joint move once" command.
-    N means the total amount of target data list.
+    N means the total amount of target data list,that is the times of the target position you send.
 > - Time to the target of each data list is the duration from the beginning( Not the interval between each adjacent command)。 That meeans the time value for consequent data should be increasing strictly. 
     E.g. if the interval is 1 second, the time for each command should be as below.
     1,2,3,4,5... not 1,1,1,1
