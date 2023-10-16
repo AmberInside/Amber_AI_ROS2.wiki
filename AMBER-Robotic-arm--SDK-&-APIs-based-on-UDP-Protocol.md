@@ -33,7 +33,7 @@
 > **Correspondence code**: This field used in request command is customized by developpe, and must be attached in reply message. 
     By this way we add the reponse feature for UDP communication to show whether there is udp packet loss. We suggest this code creased once per request to avoid to be conflict with the different request.     
 
-> **Most of the command control axis 1~7, unless specified statement of including gripper control by Joint ID of 8 or 9.  
+> **Most of the command control axis 1~7, unless specified statement of including gripper control by Joint ID of 8(V1 model) or 9(V2 model).  
 
 ## **一、 Initialize Robot**
  ### **1.Power ON/OFF**
@@ -274,7 +274,7 @@ Attention: Even if moving a specific joint, the other joints target position is 
 
 **Request Data**
 
-> - Length, 12+36\*N Bytes（Less than 500K）。The N means the total number of joints/actuators.
+> - Length, 12+36\*N Bytes（Less than 500K）。
 > - The first 12 Bytes means,
 
 <table>
@@ -285,11 +285,13 @@ Attention: Even if moving a specific joint, the other joints target position is 
    <td>Data</td><td colspan="2">Command Number, 5</td><td colspan="2">Length, 12+36*N</td><td colspan="4">Correspondence code</td><td colspan="4">N </td>
  </tr> 
   <tr>
-   <td>Type</td><td colspan="2">uint16_t</td><td colspan="2">uint16_t</td><td colspan="4">uint32_t</td><td colspan="4">uint32_t</td>
+   <td>Type</td><td colspan="2">uint16_t</td><td colspan="2">uint16_t</td><td colspan
+</table>="4">uint32_t</td><td colspan="4">uint32_t</td>
   </tr>
 </table>
 
-> - Every 36 Bytes of N are |Joint 1~8 position| Time to target|
+> - Every 36 Bytes are |Joint 1~8 position| Time to target|, that is same as the last 36 byte in the "Single Joint move once" command.
+    N means the total amount of target data list.
 > - Time to the target of each data list is the duration from the beginning( Not the interval between each adjacent command)。 That meeans the time value for consequent data should be increasing strictly. 
     E.g. if the interval is 1 second, the time for each command should be as below.
     1,2,3,4,5... not 1,1,1,1
