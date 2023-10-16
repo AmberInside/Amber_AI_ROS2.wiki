@@ -1,4 +1,4 @@
-`Updated in Dec 11 2022`
+`Updated in Oct 11 2023`
 - [Units & Definitions:](#units--Definitions)
 - [**一、 Initialize Robot**](#一-initialize-robot)
   - [**1.Power ON/OFF**](#1power-onoff)
@@ -217,12 +217,12 @@ The command to check the listening mode status (Ready to work)
   </tr>
 </table>
 
-> - The last 116 Bytes are |Joint ID 1\~8 position|Joint ID 1\~8 speed| X-Y-Z |Roll-Pitch-Yaw|XYZ speed|R-P-Y angular speed|Arm Angle|
-> - Data type of 116 bytes is float. Every specific status of a joint has 4 bytes, uint8_t each byte.
+> - The last 116 Bytes are |Joint ID 1\~8 position|Joint ID 1\~8 speed| X-Y-Z |Roll-Pitch-Yaw angles|XYZ speed|R-P-Y angular speed|Arm Angle|
+> - Data type of 116 bytes is float. Every specific status(position/speed/x/y/z/angles) of a joint has 4 bytes, uint_8 each byte.
 
 <table>
   <tr>
-   <td>Last 116 bytes</td><td>Joint 1~7 & Gripper position</td><td>Joint 1~7 & gripper speed</td><td>X-Y-Z position</td><td>R-P-Y</td><td>X-Y-Z speed</td><td>R-P-Y Anglular speed</td><td>Arm Angle</td>
+   <td>Last 116 bytes</td><td>Joint 1~7 & Gripper position</td><td>Joint 1~7 & gripper speed</td><td>X-Y-Z position</td><td>R-P-Y angles</td><td>X-Y-Z speed</td><td>R-P-Y Anglular speed</td><td>Arm Angle</td>
   </tr>
   <tr>
    <td>Type</td><td colspan="7">float</td>
@@ -274,7 +274,7 @@ Attention: Even if moving a specific joint, the other joints target position is 
 
 **Request Data**
 
-> - Length, 12+36\*N Bytes（Less than 500K）。
+> - Length, 12+36\*N Bytes（Less than 500K）。The N means the total number of joints/actuators.
 > - The first 12 Bytes means,
 
 <table>
@@ -282,20 +282,22 @@ Attention: Even if moving a specific joint, the other joints target position is 
    <td>First 12 bytes</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td>
   </tr>
   <tr>
-   <td>Data</td><td colspan="2">Command Number, 5</td><td colspan="2">Length, 12+36\*N</td><td colspan="4">Correspondence code</td><td colspan="4">N Data List</td>
+   <td>Data</td><td colspan="2">Command Number, 5</td><td colspan="2">Length, 12+36*N</td><td colspan="4">Correspondence code</td><td colspan="4">N </td>
  </tr> 
   <tr>
-   <td>Type</td><td colspan="2">uint16_t</td><td colspan="2">uint16_t</td><td colspan="4">uint32_t</td><td colspan="4">float</td>
+   <td>Type</td><td colspan="2">uint16_t</td><td colspan="2">uint16_t</td><td colspan="4">uint32_t</td><td colspan="4">uint32_t</td>
   </tr>
 </table>
 
 > - Every 36 Bytes of N are |Joint 1~8 position| Time to target|
-> - Time is the duration from the beginning。
-> - If the data cann't be sent in once command, the time has to be recalculated from 0 in next request。
+> - Time to the target of each data list is the duration from the beginning( Not the interval between each adjacent command)。 That meeans the time value for consequent data should be increasing strictly. 
+    E.g. if the interval is 1 second, the time for each command should be as below.
+    1,2,3,4,5... not 1,1,1,1
+> - If the data cann't be sent in once command, the time has to be recalculated from 0 for next request。
 
 <table>
   <tr>
-   <td>Every 36 bytes of N</td><td> 12~35 </td> 
+   <td>36 bytes of each joint's data</td><td> 12~35 </td> 
   </tr>
   <tr>
    <td>Data</td><td>Joint ID 1~8 target position  | Time to target</td>
@@ -305,7 +307,7 @@ Attention: Even if moving a specific joint, the other joints target position is 
   </tr>
 </table>
 
-> - Joint movement is not for gripper control, so the data of the joint 8 is filled with 0.
+> - Joint movement command is not for gripper control, so the data of the joint 8(V1 model) or 9(V2 model) is filled with 0.
 
  **Return：**
 
@@ -479,7 +481,6 @@ Attention: Even if moving a specific joint, the other joints target position is 
 
 ## **四、I\/O Tools**
 Refer: [**Gripper Auto-Calibration**](#3-joint-calibration)
-
 ### **1. Gripper Control**
 
  **Request:：**
@@ -496,7 +497,7 @@ Refer: [**Gripper Auto-Calibration**](#3-joint-calibration)
    <td>First 12 bytes</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td>
   </tr>
   <tr>
-   <td>Data</td><td colspan="2">Command Number, 9</td><td colspan="2">Length, 13</td><td colspan="4">Correspondence code</td><td colspan="2">Action<br>0: Release|1: Hold></td><td colspan="2">Intensity</td><td colspan="1">0 | 1</td>
+   <td>Data</td><td colspan="2">Command Number, 9</td><td colspan="2">Length, 13</td><td colspan="4">Correspondence code</td><td colspan="2">Action<br>0: Release|1: Hold</td><td colspan="2">Intensity</td><td colspan="1">0 | 1</td>
  </tr> 
   <tr>
    <td>Type</td><td colspan="2">uint16_t</td><td colspan="2">uint16_t</td><td colspan="4">uint32_t</td><td colspan="2">uint16_t</td><td colspan="2">uint16_t</td><td>uint8_t</td>
@@ -520,3 +521,8 @@ Refer: [**Gripper Auto-Calibration**](#3-joint-calibration)
    <td>Type</td><td colspan="2">uint16_t</td><td colspan="2">uint16_t</td><td colspan="4">uint32_t</td><td colspan="2">uint8_t</td>
   </tr>
 </table>
+
+## Update log:
+10/12/2023 
+1, Revise the data format of  N  in the "Mult-joint moving" item. 
+2, Clearify the exact meaning of Time to Target.  See the memo by the "Mult-joint moving" item.
