@@ -3,7 +3,7 @@
 - [**一、 Initialize Robot**](#一-initialize-robot)
   - [**1.Power ON/OFF**](#1power-onoff)
   - [**2. Listening mode**](#2-listening-mode)
-  - [**3. Joint Calibration**](#3-j`Updated in Oct 11 2023`
+  - [**3. Joint Calibration**](#3-joint-calibration)
 - [Units & Definitions:](#units--Definitions)
 - [**一、 Initialize Robot**](#一-initialize-robot)
   - [**1.Power ON/OFF**](#1power-onoff)
